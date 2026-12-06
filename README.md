@@ -119,7 +119,7 @@
 
 <!--STARTS_HERE_QUOTE_CARD-->
 <p align="center">
-    <img src="https://readme-daily-quotes.vercel.app/api?author=Ron%20Jeffries&quote=Code%20never%20lies%2C%20comments%20sometimes%20do%2E&theme=dark&bg_color=1a1b27&author_color=36BCF7&accent_color=36BCF7">
+    <img src="https://readme-daily-quotes.vercel.app/api?author=Antoine%20de%20Saint-Exupéry&quote=Perfection%20is%20achieved%20not%20when%20there%20is%20nothing%20more%20to%20add%2C%20but%20when%20there%20is%20nothing%20left%20to%20take%20away%2E&theme=dark&bg_color=1a1b27&author_color=36BCF7&accent_color=36BCF7">
 </p>
 <!--ENDS_HERE_QUOTE_CARD-->
 
