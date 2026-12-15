@@ -1,158 +1,95 @@
-<p align="center">
-  <img src="./assets/hero-banner.svg" alt="OBLACKX Banner" width="100%"/>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/header-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/header-light.svg" alt="OBLACKX Banner" width="100%">
+</picture>
 
-## `git log --oneline --graph --all`
+## About
 
-```
-*   a1b2c3d (HEAD -> main) Enrolled in 3rd Year Computer Engineering at EMSI Marrakech
-|\
-| * e4f5g6h Completed DUT in Computer Engineering (2-year diploma)
-|/
-*   i7j8k9l Started building Agentic RAG systems with LangGraph & pgvector
-|\
-| * m0n1o2p Released signature-electronique: PKI-based digital signature desktop app (JavaFX)
-|/
-*   q3r4s5t Launched docucraft-ai: AI-powered CLI README generator with local LLMs
-|\
-| * u6v7w8x Deepening expertise in Multi-Agent Orchestration & Desktop Automation
-|/
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/about-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/about-light.svg" alt="Git Log History" width="100%">
+</picture>
 
-## `ls -la ./stack/`
+## Stack
 
-```
-drwxr-xr-x  6 user  staff   192B Languages/
-drwxr-xr-x  5 user  staff   160B Frameworks/
-drwxr-xr-x  4 user  staff   128B Data_AI/
-drwxr-xr-x  5 user  staff   160B DevOps_Tools/
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/stack-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/stack-light.svg" alt="Tech Stack" width="100%">
+</picture>
 
-./Languages/:
-  ████████████████████████████████ Python
-  ████████████████████████████████ PHP
-  ████████████████████████████████ Java
-  ████████████████████████████████ JavaScript
-  ████████████████████████████████ TypeScript
-  ████████████████████████████████ SQL
-
-./Frameworks/:
-  ████████████████████████████████ Laravel
-  ████████████████████████████████ FastAPI
-  ████████████████████████████████ LangChain
-  ████████████████████████████████ LangGraph
-  ████████████████████████████████ JavaFX
-
-./Data_AI/:
-  ████████████████████████████████ PostgreSQL
-  ████████████████████████████████ pgvector
-  ████████████████████████████████ Redis
-  ████████████████████████████████ ChromaDB
-
-./DevOps_Tools/:
-  ████████████████████████████████ Docker
-  ████████████████████████████████ Linux
-  ████████████████████████████████ Git
-  ████████████████████████████████ GitHub Actions
-  ████████████████████████████████ VS Code
-```
-
-## `gh api user --jq '.contributions'`
+## Statistics
 
 <table width="100%">
   <tr>
-    <td width="50%">
-      <h3 align="center"><strong>Repository Stats</strong></h3>
-      <p align="center">
-        <img src="./assets/stats.svg" alt="Repository Stats" />
-      </p>
-    </td>
-    <td width="50%">
-      <h3 align="center"><strong>Top Languages</strong></h3>
-      <p align="center">
-        <img src="./assets/languages.svg" alt="Top Languages" />
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <h3 align="center"><strong>Contribution Streak</strong></h3>
-      <p align="center">
-        <img src="./assets/streak.svg" alt="Contribution Streak" />
-      </p>
-    </td>
-    <td width="50%">
-      <h3 align="center"><strong>Yearly Activity</strong></h3>
-      <p align="center">
-        <img src="https://github-readme-activity-graph.vercel.app/graph?username=oblackx&theme=github-dark&hide_border=true&area=true&bg_color=0d1117&color=ff2a4b&line=ff2a4b&point=ffffff" alt="Activity Graph" width="470" />
-      </p>
-    </td>
+    <td width="49%" align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/stats-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/stats-light.svg" alt="Repository Stats" width="100%">
+</picture></td>
+    <td width="49%" align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/languages-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/languages-light.svg" alt="Top Languages" width="100%">
+</picture></td>
   </tr>
 </table>
 
-## `gh repo list --pinned --json name,description,stargazerCount,primaryLanguage`
+## Contribution Streak
 
-```
-▓▓▓ chatbot-chariaa
-    Multi-agent RAG pipeline with semantic search & hybrid retrieval. LangGraph orchestration for complex conversation flows.
-    [Python] [LangChain] [LangGraph] [pgvector] [PostgreSQL]
-    ⭐ 12  🔗 https://github.com/oblackx/chatbot-chariaa
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/streak-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/streak-light.svg" alt="Yearly Contribution Graph & Streaks" width="100%">
+</picture>
 
-▓▓▓ signature-electronique
-    PKI-based digital signature desktop app. PDF signing, verification & timestamping with certificate validation. Clean JavaFX/FXML architecture.
-    [Java] [JavaFX] [Cryptography] [PDF]
-    ⭐ 24  🔗 https://github.com/oblackx/signature-electronique
+## Projects
 
-▓▓▓ signature-electronique-web
-    Full-stack web platform for document signing workflows. RBAC, audit trails, document versioning, REST API.
-    [PHP] [Laravel] [MySQL] [REST API] [RBAC]
-    ⭐ 18  🔗 https://github.com/oblackx/signature-electronique-web
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/projects-heading-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/projects-heading-light.svg" alt="Pinned Repositories" width="100%">
+</picture>
 
-▓▓▓ docucraft-ai
-    AI-powered CLI README generator. Scans codebases, generates professional docs. Local LLM via Ollama for privacy.
-    [Python] [Ollama] [CLI] [RAG] [LangChain]
-    ⭐ 31  🔗 https://github.com/oblackx/docucraft-ai
+<table width="100%">
+  <tr>
+    <td width="49%" align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-1-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-1-light.svg" alt="chatbot-chariaa" width="100%">
+</picture></td>
+    <td width="49%" align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-2-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-2-light.svg" alt="signature-electronique" width="100%">
+</picture></td>
+  </tr>
+</table>
 
-```
+<table width="100%">
+  <tr>
+    <td width="49%" align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-3-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-3-light.svg" alt="signature-electronique-web" width="100%">
+</picture></td>
+    <td width="49%" align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-4-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-4-light.svg" alt="docucraft-ai" width="100%">
+</picture></td>
+  </tr>
+</table>
+
+## Connect
+
+<table width="100%"><tr><td width="23%" align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-github-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-github-light.svg" alt="GitHub" width="100%">
+</picture></td><td width="23%" align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-linkedin-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-linkedin-light.svg" alt="LinkedIn" width="100%">
+</picture></td><td width="23%" align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-email-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-email-light.svg" alt="Email" width="100%">
+</picture></td></tr></table>
 
 ---
 
-## `./connect.sh`
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/footer-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/footer-light.svg" alt="Git Push" width="100%">
+</picture>
 
-```bash
-$ gh api users/oblackx --jq '.html_url'
-# https://github.com/oblackx
-
-$ gh api users/oblackx --jq '.email'
-# amineelbouhali6@gmail.com
-
-$ open https://linkedin.com/in/mohammed-amine-elbouhali
-# https://linkedin.com/in/mohammed-amine-elbouhali
-
-$ git push origin main
-```
-
-<div align="center">
-
-  <a href="https://github.com/oblackx" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
-
-  <a href="https://linkedin.com/in/mohammed-amine-elbouhali" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-
-  <a href="mailto:amineelbouhali6@gmail.com" target="_blank">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-
-</div>
-
-<br>
-
-<p align="center">
-  <sub>Built with <3 by <a href="https://github.com/oblackx">Mohammed Amine ELBOUHALI</a> • Auto-updated daily via GitHub Actions • Last refresh: 2026-12-15</sub>
-</p>
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=65&section=footer"/>
-</p>
+<sub>Generated from GitHub data • Last updated: 2026-12-15</sub>

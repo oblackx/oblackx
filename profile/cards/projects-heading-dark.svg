@@ -1,0 +1,5 @@
+<svg width="1280" height="80" viewBox="0 0 1280 80" xmlns="http://www.w3.org/2000/svg"><g ><rect x="0" y="0" width="1280" height="80" fill="#140A0B" rx="8" />,<rect x="0" y="0" width="1280" height="80" fill="none" stroke="#2E1A1C" stroke-width="1" rx="8" /></g><text x="30" y="45" font-family="JetBrains Mono, monospace" font-size="14" font-weight="bold" fill="#FBF3EC" class="heading anim">$ gh repo list --pinned</text><style><![CDATA[
+    .anim { animation: none; opacity: 0; }
+    @keyframes fadeIn { to { opacity: 1; } }
+    .heading { animation: fadeIn 0.5s ease-out forwards; }
+  @media (prefers-reduced-motion: reduce) { .anim { animation: none !important; opacity: 1 !important; } }]]></style></svg>

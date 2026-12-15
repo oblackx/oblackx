@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Profile data (generated, not committed)
+profile/data/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*

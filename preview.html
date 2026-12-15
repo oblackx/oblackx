@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>oblackx Profile Cards Preview</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; min-height: 100vh; padding: 40px 20px; }
+    .container { max-width: 1320px; margin: 0 auto; }
+    h1 { margin-bottom: 8px; font-size: 1.5rem; }
+    .subtitle { color: #666; margin-bottom: 32px; }
+    .theme-toggle { margin-bottom: 32px; padding: 16px; background: #f5f5f5; border-radius: 8px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .theme-toggle label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .card-grid { display: flex; flex-direction: column; gap: 24px; }
+    .card-wrapper { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .card-wrapper img { display: block; max-width: 100%; height: auto; }
+    .full-width { width: 100%; }
+    .half-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .quarter-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 1000px) {
+      .half-row { grid-template-columns: 1fr; }
+      .quarter-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .quarter-row { grid-template-columns: 1fr; }
+    }
+    .dark-mode body { background: #1a1a2e; color: #eee; }
+    .dark-mode .card-wrapper { background: #16213e; border-color: #0f3460; }
+    .dark-mode .theme-toggle { background: #16213e; }
+    .dark-mode .subtitle { color: #aaa; }
+    .legend { margin-top: 40px; padding: 20px; background: #f9f9f9; border-radius: 8px; font-size: 0.875rem; }
+    .dark-mode .legend { background: #16213e; }
+    .legend h3 { margin-bottom: 12px; }
+    .legend ul { list-style: none; display: flex; flex-wrap: wrap; gap: 16px; }
+    .legend li { display: flex; align-items: center; gap: 8px; }
+    .legend .swatch { width: 20px; height: 20px; border-radius: 4px; border: 1px solid #ddd; }
+    .dark-mode .legend .swatch { border-color: #333; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 oblackx Profile Cards Preview</h1>
+    <p class="subtitle">Light/Dark mode SVG cards — mimics GitHub README rendering</p>
+
+    <div class="theme-toggle">
+      <label><input type="checkbox" id="darkToggle"> Dark Mode</label>
+      <span id="modeLabel">Current: Light</span>
+      <button id="reloadBtn" onclick="location.reload()">🔄 Reload Cards</button>
+    </div>
+
+    <div class="card-grid" id="cardGrid">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <div class="legend">
+      <h3>📋 Card Legend</h3>
+      <ul>
+        <li><span class="swatch" style="background: #FBF3EC; border-color: #EAD3CC;"></span> Light Card BG</li>
+        <li><span class="swatch" style="background: #140A0B; border-color: #2E1A1C;"></span> Dark Card BG</li>
+        <li><span class="swatch" style="background: #F1E2DD;"></span> Square 1 (empty)</li>
+        <li><span class="swatch" style="background: #F7C6BF;"></span> Square 2</li>
+        <li><span class="swatch" style="background: #F08A80;"></span> Square 3</li>
+        <li><span class="swatch" style="background: #E1141A;"></span> Square 4 (accent)</li>
+        <li><span class="swatch" style="background: #9A0B10;"></span> Square 5 (dark accent)</li>
+        <li><span class="swatch" style="background: #24100F;"></span> Dark Square 1</li>
+        <li><span class="swatch" style="background: #5A0D12;"></span> Dark Square 2</li>
+        <li><span class="swatch" style="background: #9A1218;"></span> Dark Square 3</li>
+        <li><span class="swatch" style="background: #E1141A;"></span> Dark Square 4</li>
+        <li><span class="swatch" style="background: #FF5A5E;"></span> Dark Square 5</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    // Card definitions matching README.md structure
+    const cards = [
+      { id: 'header', type: 'full', alt: 'Header Banner' },
+      { id: 'about', type: 'full', alt: 'About - Git Log' },
+      { id: 'stack', type: 'full', alt: 'Tech Stack' },
+      { id: 'stats', type: 'half', alt: 'Repository Stats', pair: 'languages' },
+      { id: 'languages', type: 'half', alt: 'Top Languages', pair: 'stats' },
+      { id: 'streak', type: 'full', alt: 'Contribution Streak' },
+      { id: 'projects-heading', type: 'full', alt: 'Projects Heading' },
+      { id: 'project-1', type: 'half', alt: 'chatbot-chariaa', pair: 'project-2' },
+      { id: 'project-2', type: 'half', alt: 'signature-electronique', pair: 'project-1' },
+      { id: 'project-3', type: 'half', alt: 'signature-electronique-web', pair: 'project-4' },
+      { id: 'project-4', type: 'half', alt: 'docucraft-ai', pair: 'project-3' },
+      { id: 'link-github', type: 'quarter', alt: 'GitHub', row: ['link-github', 'link-linkedin', 'link-email'] },
+      { id: 'link-linkedin', type: 'quarter', alt: 'LinkedIn', row: ['link-github', 'link-linkedin', 'link-email'] },
+      { id: 'link-email', type: 'quarter', alt: 'Email', row: ['link-github', 'link-linkedin', 'link-email'] },
+      { id: 'footer', type: 'full', alt: 'Footer' },
+    ];
+
+    const baseUrl = 'profile/cards';
+    const rendered = new Set();
+
+    function buildCardUrl(id, theme) {
+      return `${baseUrl}/${id}-${theme}.svg`;
+    }
+
+    function createPictureElement(card) {
+      const picture = document.createElement('picture');
+
+      const sourceDark = document.createElement('source');
+      sourceDark.media = '(prefers-color-scheme: dark)';
+      sourceDark.srcset = buildCardUrl(card.id, 'dark');
+      picture.appendChild(sourceDark);
+
+      const img = document.createElement('img');
+      img.src = buildCardUrl(card.id, 'light');
+      img.alt = card.alt;
+      img.loading = 'lazy';
+      if (card.type === 'full') img.className = 'full-width';
+      picture.appendChild(img);
+
+      return picture;
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('cardGrid');
+      grid.innerHTML = '';
+
+      let i = 0;
+      while (i < cards.length) {
+        const card = cards[i];
+
+        if (card.type === 'full') {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'card-wrapper';
+          wrapper.appendChild(createPictureElement(card));
+          grid.appendChild(wrapper);
+          i++;
+        }
+        else if (card.type === 'half') {
+          const pairCard = cards.find(c => c.id === card.pair);
+          if (pairCard) {
+            const row = document.createElement('div');
+            row.className = 'card-wrapper half-row';
+            row.appendChild(createPictureElement(card));
+            row.appendChild(createPictureElement(pairCard));
+            grid.appendChild(row);
+            i += 2;
+          } else {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'card-wrapper';
+            wrapper.style.maxWidth = '630px';
+            wrapper.style.margin = '0 auto';
+            wrapper.appendChild(createPictureElement(card));
+            grid.appendChild(wrapper);
+            i++;
+          }
+        }
+        else if (card.type === 'quarter') {
+          const rowIds = card.row || [card.id];
+          const row = document.createElement('div');
+          row.className = 'card-wrapper quarter-row';
+          rowIds.forEach(rid => {
+            const rc = cards.find(c => c.id === rid);
+            if (rc) row.appendChild(createPictureElement(rc));
+          });
+          grid.appendChild(row);
+          i = cards.findIndex(c => c.id === rowIds[rowIds.length - 1]) + 1;
+        }
+        else {
+          i++;
+        }
+      }
+    }
+
+    // Theme toggle
+    const toggle = document.getElementById('darkToggle');
+    const label = document.getElementById('modeLabel');
+
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark-mode', dark);
+      label.textContent = `Current: ${dark ? 'Dark' : 'Light'}`;
+      // Force re-render to trigger <picture> media query
+      renderCards();
+    }
+
+    toggle.addEventListener('change', () => applyTheme(toggle.checked));
+
+    // Check system preference on load
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    toggle.checked = prefersDark;
+    applyTheme(prefersDark);
+
+    // Listen for system theme changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+      if (!toggle.checked !== e.matches) { // Only auto-switch if user hasn't manually toggled
+        toggle.checked = e.matches;
+        applyTheme(e.matches);
+      }
+    });
+
+    // Initial render
+    renderCards();
+
+    console.log('Preview loaded. Open profile/cards/*.svg directly to inspect individual files.');
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg width="280" height="80" viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg"><g ><rect x="0" y="0" width="280" height="80" fill="#140A0B" stroke="#2E1A1C" stroke-width="1" rx="8" class="link-btn anim" style="animation-delay: 0.16s;" />,<g transform="translate(80, 0)"><path d="M -12 -8 L 0 4 L 12 -8 L 12 8 L -12 8 Z" fill="none" stroke="#FBF3EC" stroke-width="2"/><path d="M -10 -6 L 0 4 L 10 -6" fill="none" stroke="#FBF3EC" stroke-width="1.5"/>,<text x="150" y="44" font-family="JetBrains Mono, monospace" font-size="13" font-weight="500" fill="#FBF3EC" text-anchor="middle">Email</text></g></g><style><![CDATA[
+    .anim { animation: none; opacity: 0; }
+    @keyframes scaleIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .link-btn { animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .anim { animation: none !important; opacity: 1 !important; } }]]></style></svg>

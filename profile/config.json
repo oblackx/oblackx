@@ -1,0 +1,74 @@
+{
+  "github": {
+    "username": "oblackx",
+    "defaultBranch": "master"
+  },
+  "profile": {
+    "name": "OBLACKX",
+    "role": "Computer Engineering Student | Full-Stack & AI/RAG Developer",
+    "location": "Marrakech, Morocco",
+    "avatar": "profile/avatar.jpg"
+  },
+  "about": [
+    { "message": "Building Multi-Agent RAG & CLI automation tools", "date": "2024-12-01" },
+    { "message": "Deepening expertise in LangGraph, pgvector & system architecture", "date": "2024-10-15" },
+    { "message": "Shipped signature-electronique (JavaFX PKI) & docucraft-ai CLI", "date": "2024-08-20" },
+    { "message": "Started Computer Engineering journey & full-stack dev", "date": "2024-01-10" }
+  ],
+  "stack": [
+    "Python", "PHP", "Java", "JavaScript", "TypeScript",
+    "Laravel", "FastAPI", "LangChain", "PostgreSQL", "Redis",
+    "Docker", "Linux", "Git", "GitHub Actions", "Tailwind CSS", "Node.js"
+  ],
+  "projects": [
+    {
+      "name": "chatbot-chariaa",
+      "url": "https://github.com/oblackx/chatbot-chariaa",
+      "description": "Multi-agent RAG pipeline with semantic search & hybrid retrieval via LangGraph and pgvector.",
+      "language": "Python",
+      "tags": ["LangGraph", "pgvector", "RAG"]
+    },
+    {
+      "name": "signature-electronique",
+      "url": "https://github.com/oblackx/signature-electronique",
+      "description": "PKI-based digital signature desktop app for PDF signing, verification & timestamping.",
+      "language": "Java",
+      "tags": ["JavaFX", "Cryptography", "PDF"]
+    },
+    {
+      "name": "signature-electronique-web",
+      "url": "https://github.com/oblackx/signature-electronique-web",
+      "description": "Full-stack web platform for document signing workflows with RBAC, audit trails & REST API.",
+      "language": "PHP",
+      "tags": ["Laravel", "MySQL", "REST API"]
+    },
+    {
+      "name": "docucraft-ai",
+      "url": "https://github.com/oblackx/docucraft-ai",
+      "description": "AI-powered CLI README generator that scans codebases using local LLMs via Ollama.",
+      "language": "Python",
+      "tags": ["Ollama", "CLI", "LLM"]
+    }
+  ],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/oblackx", "icon": "github" },
+    { "label": "LinkedIn", "url": "https://linkedin.com/in/mohammed-amine-elbouhali", "icon": "linkedin" },
+    { "label": "Email", "url": "mailto:amineelbouhali6@gmail.com", "icon": "mail" }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondaryText": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondaryText": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
