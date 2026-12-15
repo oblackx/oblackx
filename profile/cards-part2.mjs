@@ -59,10 +59,10 @@ export function buildStatsCard(config, githubData, themeName) {
   let inner = '';
   inner += cardBackground(W, H, theme);
 
-  // Title
-  inner += text(30, 35, '$ gh api user --jq stats', {
+  // Title - INCREASED to 22px
+  inner += text(30, 38, '$ gh api user --jq stats', {
     'font-family': 'JetBrains Mono, monospace',
-    'font-size': '13',
+    'font-size': '22',
     'font-weight': 'bold',
     fill: theme.text,
   });
@@ -87,10 +87,10 @@ export function buildStatsCard(config, githubData, themeName) {
       });
     }
 
-    // Value on top
-    inner += text(x + colWidth / 2, baseY - actualBlocks * (blockH + blockGap) - 10, stat.value.toLocaleString(), {
+    // Value on top - INCREASED to 22px
+    inner += text(x + colWidth / 2, baseY - actualBlocks * (blockH + blockGap) - 12, stat.value.toLocaleString(), {
       'font-family': 'JetBrains Mono, monospace',
-      'font-size': '16',
+      'font-size': '22',
       'font-weight': 'bold',
       fill: theme.text,
       'text-anchor': 'middle',
@@ -98,10 +98,10 @@ export function buildStatsCard(config, githubData, themeName) {
       style: `animation-delay: ${i * 0.15 + actualBlocks * 0.04 + 0.1}s;`,
     });
 
-    // Icon + label
-    inner += text(x + colWidth / 2, baseY + 30, '', {
+    // Icon + label - INCREASED to 17px
+    inner += text(x + colWidth / 2, baseY + 35, '', {
       'font-family': 'JetBrains Mono, monospace',
-      'font-size': '12',
+      'font-size': '17',
       fill: theme.secondaryText,
       'text-anchor': 'middle',
       class: 'stat-label anim',
@@ -142,7 +142,7 @@ export function buildLanguagesCard(config, githubData, themeName) {
   const cellGap = 4;
   const gridW = gridSize * cellSize + (gridSize - 1) * cellGap;
   const gridX = (W - gridW) / 2;
-  const gridY = 70;
+  const gridY = 75; // INCREASED from 70
 
   // Assign squares to languages
   const totalSquares = 100;
@@ -172,10 +172,10 @@ export function buildLanguagesCard(config, githubData, themeName) {
   let inner = '';
   inner += cardBackground(W, H, theme);
 
-  // Title
-  inner += text(30, 35, '$ gh api user --jq languages', {
+  // Title - INCREASED to 22px
+  inner += text(30, 38, '$ gh api user --jq languages', {
     'font-family': 'JetBrains Mono, monospace',
-    'font-size': '13',
+    'font-size': '22',
     'font-weight': 'bold',
     fill: theme.text,
   });
@@ -220,19 +220,19 @@ export function buildLanguagesCard(config, githubData, themeName) {
     });
   }
 
-  // Legend
-  const legendY = gridY + gridSize * (cellSize + cellGap) + 20;
+  // Legend - INCREASED to 19px
+  const legendY = gridY + gridSize * (cellSize + cellGap) + 25;
   langSquares.forEach((lang, i) => {
     const color = getLangColor(lang.name, theme);
     const lx = 30 + (i % 3) * 190;
-    const ly = legendY + Math.floor(i / 3) * 28;
+    const ly = legendY + Math.floor(i / 3) * 32; // More vertical spacing
     const delay = 0.8 + i * 0.1;
 
     inner += g([
-      rect(lx, ly - 10, 14, 14, { fill: color, rx: '3' }),
-      text(lx + 20, ly + 2, '', {
+      rect(lx, ly - 12, 16, 16, { fill: color, rx: '3' }),
+      text(lx + 24, ly + 4, '', {
         'font-family': 'JetBrains Mono, monospace',
-        'font-size': '11',
+        'font-size': '19',
         fill: theme.text,
         class: 'legend-item anim',
         style: `animation-delay: ${delay}s;`,
@@ -270,7 +270,7 @@ export function buildStreakCard(config, githubData, themeName) {
   const cellGap = 2;
   const gridW = weeks * cellSize + (weeks - 1) * cellGap;
   const gridX = (W - gridW) / 2;
-  const gridY = 50;
+  const gridY = 55; // INCREASED from 50
 
   // Use fetched weeks or generate sample
   const weekData = githubData.weeks && githubData.weeks.length > 0
@@ -300,34 +300,34 @@ export function buildStreakCard(config, githubData, themeName) {
   let inner = '';
   inner += cardBackground(W, H, theme);
 
-  // Title
-  inner += text(30, 35, '$ git log --since="1 year ago" --format="%ad" --date=short', {
+  // Title - INCREASED to 18px
+  inner += text(30, 38, '$ git log --since="1 year ago" --format="%ad" --date=short', {
     'font-family': 'JetBrains Mono, monospace',
-    'font-size': '13',
+    'font-size': '18',
     'font-weight': 'bold',
     fill: theme.text,
   });
 
-  // Month labels
+  // Month labels - INCREASED to 13px
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   months.forEach((m, mi) => {
     const weekApprox = mi * 4.33;
     const mx = gridX + weekApprox * (cellSize + cellGap);
-    inner += text(mx, gridY - 8, m, {
+    inner += text(mx, gridY - 10, m, {
       'font-family': 'JetBrains Mono, monospace',
-      'font-size': '9',
+      'font-size': '13',
       fill: theme.secondaryText,
       'text-anchor': 'middle',
     });
   });
 
-  // Day labels (Mon, Wed, Fri)
+  // Day labels (Mon, Wed, Fri) - INCREASED to 11px
   const dayLabels = ['Mon', 'Wed', 'Fri'];
   dayLabels.forEach((d, di) => {
     const dy = gridY + (di * 2 + 1) * (cellSize + cellGap) + cellSize / 2 + 2;
-    inner += text(gridX - 10, dy, d, {
+    inner += text(gridX - 12, dy, d, {
       'font-family': 'JetBrains Mono, monospace',
-      'font-size': '8',
+      'font-size': '11',
       fill: theme.secondaryText,
       'text-anchor': 'end',
     });
@@ -361,55 +361,58 @@ export function buildStreakCard(config, githubData, themeName) {
   }
 
   // Streak stats panel
-  const panelY = gridY + days * (cellSize + cellGap) + 30;
-  const panelW = 400;
+  const panelY = gridY + days * (cellSize + cellGap) + 40;
+  const panelW = 460; // INCREASED from 400
   const panelX = (W - panelW) / 2;
 
   inner += g([
-    rect(panelX, panelY, panelW, 80, {
+    rect(panelX, panelY, panelW, 95, { // INCREASED height from 80
       fill: theme.card,
       stroke: theme.border,
       'stroke-width': '1',
       rx: '8',
     }),
-    text(panelX + 20, panelY + 28, '▓ Total Contributions', {
+    // Total Contributions - INCREASED labels to 17px, numbers to 34px
+    text(panelX + 25, panelY + 32, '▓ Total Contributions', {
       'font-family': 'JetBrains Mono, monospace',
-      'font-size': '13',
+      'font-size': '17',
       fill: theme.secondaryText,
       class: 'stat-box anim',
       style: 'animation-delay: 0.5s;',
-    }) + tspan(` ${totalContrib.toLocaleString()}`, { fill: theme.text, 'font-weight': 'bold', 'font-size': '16' }),
-    text(panelX + 20, panelY + 58, '▓ Current Streak', {
+    }) + tspan(` ${totalContrib.toLocaleString()}`, { fill: theme.text, 'font-weight': 'bold', 'font-size': '34' }),
+    // Current Streak
+    text(panelX + 25, panelY + 68, '▓ Current Streak', {
       'font-family': 'JetBrains Mono, monospace',
-      'font-size': '13',
+      'font-size': '17',
       fill: theme.secondaryText,
       class: 'stat-box anim',
       style: 'animation-delay: 0.6s;',
-    }) + tspan(` ${currentStreak} days`, { fill: theme.text, 'font-weight': 'bold', 'font-size': '16' }),
-    text(panelX + 200, panelY + 58, '▓ Longest Streak', {
+    }) + tspan(` ${currentStreak} days`, { fill: theme.text, 'font-weight': 'bold', 'font-size': '34' }),
+    // Longest Streak
+    text(panelX + 230, panelY + 68, '▓ Longest Streak', {
       'font-family': 'JetBrains Mono, monospace',
-      'font-size': '13',
+      'font-size': '17',
       fill: theme.secondaryText,
       class: 'stat-box anim',
       style: 'animation-delay: 0.7s;',
-    }) + tspan(` ${longestStreak} days`, { fill: theme.text, 'font-weight': 'bold', 'font-size': '16' }),
+    }) + tspan(` ${longestStreak} days`, { fill: theme.text, 'font-weight': 'bold', 'font-size': '34' }),
   ]);
 
-  // Intensity legend
+  // Intensity legend - INCREASED to 12px
   inner += g([
-    text(W - 180, panelY + 15, 'Less', {
+    text(W - 190, panelY + 18, 'Less', {
       'font-family': 'JetBrains Mono, monospace',
-      'font-size': '9',
+      'font-size': '12',
       fill: theme.secondaryText,
     }),
-    text(W - 30, panelY + 15, 'More', {
+    text(W - 30, panelY + 18, 'More', {
       'font-family': 'JetBrains Mono, monospace',
-      'font-size': '9',
+      'font-size': '12',
       fill: theme.secondaryText,
       'text-anchor': 'end',
     }),
     ...theme.squares.map((color, i) =>
-      rect(W - 160 + i * 30, panelY + 20, 22, 12, { fill: color, rx: '2' })
+      rect(W - 170 + i * 30, panelY + 25, 24, 14, { fill: color, rx: '2' })
     ),
   ]);
 
@@ -429,7 +432,7 @@ export function buildProjectsCards(config, themeName) {
   const theme = COLORS[themeName];
   const isDark = themeName === 'dark';
   const W = WIDTH_HALF;
-  const H = 280;
+  const H = 310; // INCREASED from 280 for more room
   const projects = config.projects;
 
   const css = `
@@ -451,55 +454,59 @@ export function buildProjectsCards(config, themeName) {
     let inner = '';
     inner += cardBackground(W, H, theme);
 
-    // Repo name
-    inner += text(20, 35, proj.name, {
+    // Repo name - INCREASED to 26px
+    inner += text(25, 45, proj.name, {
       'font-family': 'JetBrains Mono, monospace',
-      'font-size': '14',
+      'font-size': '26',
       'font-weight': 'bold',
       fill: theme.text,
       class: 'project-name anim',
       style: `animation-delay: ${delay}s;`,
     });
 
-    // Language dot
-    inner += circle(W - 30, 30, 6, {
+    // Language dot - slightly larger
+    inner += circle(W - 35, 38, 8, {
       fill: langColor,
       class: 'project-name anim',
       style: `animation-delay: ${delay}s;`,
     });
 
-    // Description
-    inner += text(20, 65, proj.description, {
-      'font-family': 'JetBrains Mono, monospace',
-      'font-size': '11',
-      fill: theme.secondaryText,
-      class: 'project-desc anim',
-      style: `animation-delay: ${delay + 0.1}s;`,
+    // Description - INCREASED to 18px with wrapping via tspan
+    const descLines = wrapText(proj.description, 48); // ~48 chars per line
+    descLines.forEach((line, lineIdx) => {
+      inner += text(25, 85 + lineIdx * 26, line, { // 26px line height
+        'font-family': 'JetBrains Mono, monospace',
+        'font-size': '18',
+        fill: theme.secondaryText,
+        class: 'project-desc anim',
+        style: `animation-delay: ${delay + 0.1 + lineIdx * 0.05}s;`,
+      });
     });
 
-    // Tags
-    const tagsY = 110;
+    // Tags - INCREASED to 15px with larger pills
+    const tagsY = 85 + descLines.length * 26 + 20;
     proj.tags.forEach((tag, ti) => {
-      const tx = 20 + ti * 80;
+      const tx = 25 + ti * 95; // More spacing
+      const tagWidth = tag.length * 8 + 24; // Wider for larger text
       inner += g([
-        rect(tx, tagsY - 14, tag.length * 6 + 16, 22, {
+        rect(tx, tagsY - 18, tagWidth, 30, {
           fill: theme.card,
           stroke: theme.border,
           'stroke-width': '1',
-          rx: '11',
+          rx: '15',
         }),
-        text(tx + 8, tagsY + 2, tag, {
+        text(tx + 12, tagsY + 5, tag, {
           'font-family': 'JetBrains Mono, monospace',
-          'font-size': '10',
+          'font-size': '15',
           fill: theme.secondaryText,
         }),
       ], { class: 'project-tags anim', style: `animation-delay: ${delay + 0.2 + ti * 0.05}s;` });
     });
 
-    // Link indicator
-    inner += text(20, H - 20, '▶ View on GitHub', {
+    // Link indicator - INCREASED to 14px
+    inner += text(25, H - 20, '▶ View on GitHub', {
       'font-family': 'JetBrains Mono, monospace',
-      'font-size': '10',
+      'font-size': '14',
       fill: theme.secondaryText,
       opacity: '0.7',
       class: 'project-tags anim',
@@ -513,7 +520,27 @@ export function buildProjectsCards(config, themeName) {
 }
 
 /**
- * Card 8: Links (4 small buttons)
+ * Simple text wrapping for project descriptions
+ */
+function wrapText(text, maxChars) {
+  const words = text.split(' ');
+  const lines = [];
+  let currentLine = '';
+
+  for (const word of words) {
+    if ((currentLine + ' ' + word).trim().length > maxChars) {
+      if (currentLine) lines.push(currentLine.trim());
+      currentLine = word;
+    } else {
+      currentLine = (currentLine + ' ' + word).trim();
+    }
+  }
+  if (currentLine) lines.push(currentLine.trim());
+  return lines.length > 0 ? lines : [text];
+}
+
+/**
+ * Card 8: Links (3 small buttons)
  */
 export function buildLinksCards(config, themeName) {
   const theme = COLORS[themeName];
@@ -546,14 +573,14 @@ export function buildLinksCards(config, themeName) {
       }),
       g([
         iconSvg,
-        text(W / 2 + 10, H / 2 + 4, link.label, {
+        text(W / 2 + 12, H / 2 + 5, link.label, {
           'font-family': 'JetBrains Mono, monospace',
-          'font-size': '13',
+          'font-size': '21', // INCREASED from 13
           'font-weight': '500',
           fill: theme.text,
           'text-anchor': 'middle',
         }),
-      ], { transform: `translate(${W / 2 - 60}, 0)` }),
+      ], { transform: `translate(${W / 2 - 70}, 0)` }),
     ]);
 
     inner += styleTag(css + reducedMotionMedia());
@@ -591,38 +618,38 @@ export function buildFooterCard(config, githubData, themeName) {
   let inner = '';
   inner += cardBackground(W, H, theme);
 
-  // Command
-  inner += text(40, 35, '$ git push origin main', {
+  // Command - INCREASED to 22px
+  inner += text(40, 38, '$ git push origin main', {
     'font-family': 'JetBrains Mono, monospace',
-    'font-size': '14',
+    'font-size': '22',
     fill: theme.text,
     class: 'footer-text anim',
   });
 
   // Progress bar
   const barX = 40;
-  const barY = 55;
+  const barY = 58;
   const barW = W - 80;
-  const barH = 12;
+  const barH = 14; // INCREASED from 12
 
   inner += g([
     rect(barX, barY, barW, barH, {
       fill: theme.card,
       stroke: theme.border,
       'stroke-width': '1',
-      rx: '6',
+      rx: '7',
     }),
     rect(barX + 2, barY + 2, 0, barH - 4, {
       fill: theme.squares[3],
-      rx: '4',
+      rx: '5',
       class: 'bar-fill anim',
     }),
   ]);
 
-  // "Everything up-to-date"
-  inner += text(W / 2, 95, 'Everything up-to-date', {
+  // "Everything up-to-date" - INCREASED to 17px
+  inner += text(W / 2, 98, 'Everything up-to-date', {
     'font-family': 'JetBrains Mono, monospace',
-    'font-size': '12',
+    'font-size': '17',
     fill: theme.secondaryText,
     'text-anchor': 'middle',
     class: 'footer-text anim',
@@ -650,9 +677,9 @@ export function buildProjectsHeadingCard(config, githubData, themeName) {
   let inner = '';
   inner += cardBackground(W, H, theme);
 
-  inner += text(30, 45, '$ gh repo list --pinned', {
+  inner += text(30, 50, '$ gh repo list --pinned', {
     'font-family': 'JetBrains Mono, monospace',
-    'font-size': '14',
+    'font-size': '22', // INCREASED from 14
     'font-weight': 'bold',
     fill: theme.text,
     class: 'heading anim',
@@ -715,4 +742,3 @@ function getLinkIcon(name, theme) {
 
   return icons[name] || `<circle cx="0" cy="0" r="10" fill="${fill}"/>`;
 }
-

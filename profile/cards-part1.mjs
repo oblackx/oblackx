@@ -39,13 +39,13 @@ export function buildHeaderCard(config, githubData, themeName) {
   const cycleDuration = 12; // seconds
   const name = config.profile.name; // "OBLACKX"
 
-  // Generate pixel text for name
+  // Generate pixel text for name - larger squares for better readability
   const namePixel = pixelText({
     text: name,
     x: textX,
     y: textY,
-    squareSize: 6,
-    gap: 1,
+    squareSize: 8, // Increased from 6
+    gap: 1.5, // Slightly more gap
     fill: theme.text,
     animateIn: true,
   });
@@ -103,18 +103,19 @@ export function buildHeaderCard(config, githubData, themeName) {
   // Name in pixel font - each square animates
   inner += namePixel.svg.replace(/<rect/g, '<rect class="name-square"');
 
-  // Role
-  inner += text(textX, textY + namePixel.width / 2 + 30, '', {
+  // Role - INCREASED to 24px
+  inner += text(textX, textY + namePixel.width / 2 + 35, '', {
     'font-family': 'JetBrains Mono, monospace',
-    'font-size': '14',
+    'font-size': '24',
+    'font-weight': '500',
     fill: theme.secondaryText,
     class: 'role-text anim',
   }) + tspan(role, { fill: theme.text });
 
-  // Location
-  inner += text(textX, textY + namePixel.width / 2 + 55, '', {
+  // Location - INCREASED to 19px
+  inner += text(textX, textY + namePixel.width / 2 + 70, '', {
     'font-family': 'JetBrains Mono, monospace',
-    'font-size': '13',
+    'font-size': '19',
     fill: theme.secondaryText,
     class: 'loc-text anim',
   }) + tspan('📍 ', {}) + tspan(location, { fill: theme.text });
@@ -197,7 +198,7 @@ export function buildAboutCard(config, githubData, themeName) {
   const about = config.about;
   const lineX = 80;
   const startY = 60;
-  const rowHeight = 70;
+  const rowHeight = 90; // INCREASED from 70 for more vertical spacing
 
   const cycleDuration = 13;
 
@@ -226,10 +227,10 @@ export function buildAboutCard(config, githubData, themeName) {
   let inner = '';
   inner += cardBackground(W, H, theme);
 
-  // Title
+  // Title - INCREASED to 18px
   inner += text(30, 35, '$ git log --oneline --graph --all', {
     'font-family': 'JetBrains Mono, monospace',
-    'font-size': '14',
+    'font-size': '18',
     'font-weight': 'bold',
     fill: theme.text,
   });
@@ -268,8 +269,8 @@ export function buildAboutCard(config, githubData, themeName) {
       });
     }
 
-    // Commit node
-    inner += circle(lineX, y, 7, {
+    // Commit node - slightly larger
+    inner += circle(lineX, y, 8, {
       fill: theme.text,
       stroke: theme.card,
       'stroke-width': '3',
@@ -277,10 +278,10 @@ export function buildAboutCard(config, githubData, themeName) {
       style: `animation-delay: ${delay}s;`,
     });
 
-    // Node number
-    inner += text(lineX, y + 3, String(i + 1), {
+    // Node number - INCREASED to 12px
+    inner += text(lineX, y + 4, String(i + 1), {
       'font-family': 'JetBrains Mono, monospace',
-      'font-size': '9',
+      'font-size': '12',
       'font-weight': 'bold',
       fill: theme.card,
       'text-anchor': 'middle',
@@ -288,29 +289,29 @@ export function buildAboutCard(config, githubData, themeName) {
       style: `animation-delay: ${delay + 0.1}s;`,
     });
 
-    // Hash
-    inner += text(lineX + 18, y + 4, hash, {
+    // Hash - INCREASED to 17px
+    inner += text(lineX + 18, y + 5, hash, {
       'font-family': 'JetBrains Mono, monospace',
-      'font-size': '12',
+      'font-size': '17',
       fill: theme.secondaryText,
       class: 'commit-hash anim',
       style: `animation-delay: ${delay + 0.2}s;`,
     });
 
-    // Date
-    inner += text(lineX + 100, y + 4, item.date, {
+    // Date - INCREASED to 15px
+    inner += text(lineX + 100, y + 5, item.date, {
       'font-family': 'JetBrains Mono, monospace',
-      'font-size': '11',
+      'font-size': '15',
       fill: theme.secondaryText,
       class: 'commit-date anim',
       style: `animation-delay: ${delay + 0.2}s;`,
     });
 
-    // HEAD marker
+    // HEAD marker - INCREASED to 16px
     if (isHead) {
-      inner += text(lineX + 200, y + 4, '(HEAD -> main)', {
+      inner += text(lineX + 220, y + 5, '(HEAD -> main)', {
         'font-family': 'JetBrains Mono, monospace',
-        'font-size': '11',
+        'font-size': '16',
         'font-weight': 'bold',
         fill: theme.text,
         class: 'commit-hash anim',
@@ -318,10 +319,10 @@ export function buildAboutCard(config, githubData, themeName) {
       });
     }
 
-    // Message
-    inner += text(lineX + 18, y + 24, item.message, {
+    // Message - INCREASED to 21px with more vertical offset
+    inner += text(lineX + 18, y + 30, item.message, {
       'font-family': 'JetBrains Mono, monospace',
-      'font-size': '12',
+      'font-size': '21',
       fill: theme.text,
       class: 'commit-msg anim',
       style: `animation-delay: ${delay + 0.3}s;`,
@@ -351,11 +352,11 @@ export function buildStackCard(config, githubData, themeName) {
   const stack = config.stack;
   const tilesPerRow = 8;
   const tileW = 140;
-  const tileH = 70;
+  const tileH = 85; // INCREASED from 70 for more room
   const gapX = 16;
-  const gapY = 16;
+  const gapY = 18; // INCREASED from 16
   const startX = (W - (tilesPerRow * tileW + (tilesPerRow - 1) * gapX)) / 2;
-  const startY = 80;
+  const startY = 85; // INCREASED from 80
 
   const cycleDuration = 14;
 
@@ -378,10 +379,10 @@ export function buildStackCard(config, githubData, themeName) {
   let inner = '';
   inner += cardBackground(W, H, theme);
 
-  // Title
+  // Title - INCREASED to 18px
   inner += text(30, 40, '$ ls -la ./stack/', {
     'font-family': 'JetBrains Mono, monospace',
-    'font-size': '14',
+    'font-size': '18',
     'font-weight': 'bold',
     fill: theme.text,
   });
@@ -404,14 +405,14 @@ export function buildStackCard(config, githubData, themeName) {
         class: 'tile anim',
         style: `animation-delay: ${delay}s;`,
       }),
-      // Logo placeholder (simple geometric)
+      // Logo placeholder (simple geometric) - slightly larger
       g([
-        getTechLogo(item, x + 16, y + tileH / 2, theme),
+        getTechLogo(item, x + 18, y + tileH / 2, theme),
       ], { class: 'tile-logo anim', style: `animation-delay: ${delay + 0.1}s;` }),
-      // Name
-      text(x + 50, y + tileH / 2 + 5, item, {
+      // Name - INCREASED to 17px
+      text(x + 52, y + tileH / 2 + 5, item, {
         'font-family': 'JetBrains Mono, monospace',
-        'font-size': '12',
+        'font-size': '17',
         'font-weight': '500',
         fill: theme.text,
         class: 'tile-name anim',
@@ -434,78 +435,79 @@ export function buildStackCard(config, githubData, themeName) {
  */
 function getTechLogo(name, x, y, theme) {
   const fill = theme.text;
-  const size = 20;
+  // INCREASED logo size from 20 to 24
+  const size = 24;
 
   const logos = {
     'Python': g([
-      path(`M ${x} ${y - 8} L ${x + 8} ${y + 8} L ${x - 8} ${y + 8} Z`, { fill }),
-      path(`M ${x} ${y + 8} L ${x + 8} ${y - 8} L ${x - 8} ${y - 8} Z`, { fill }),
+      path(`M ${x} ${y - 10} L ${x + 10} ${y + 10} L ${x - 10} ${y + 10} Z`, { fill }),
+      path(`M ${x} ${y + 10} L ${x + 10} ${y - 10} L ${x - 10} ${y - 10} Z`, { fill }),
     ]),
     'PHP': g([
-      rect(x - 8, y - 10, 16, 20, { fill, rx: 2 }),
-      text(x, y + 4, 'PHP', { 'font-size': '9', 'font-weight': 'bold', fill: theme.card, 'text-anchor': 'middle' }),
+      rect(x - 10, y - 12, 20, 24, { fill, rx: 2 }),
+      text(x, y + 5, 'PHP', { 'font-size': '11', 'font-weight': 'bold', fill: theme.card, 'text-anchor': 'middle' }),
     ]),
     'Java': g([
-      circle(x, y, 10, { fill }),
-      text(x, y + 4, '☕', { 'font-size': '12', 'text-anchor': 'middle' }),
+      circle(x, y, 12, { fill }),
+      text(x, y + 5, '☕', { 'font-size': '15', 'text-anchor': 'middle' }),
     ]),
     'JavaScript': g([
-      rect(x - 10, y - 10, 20, 20, { fill, rx: 3 }),
-      text(x, y + 4, 'JS', { 'font-size': '10', 'font-weight': 'bold', fill: theme.card, 'text-anchor': 'middle' }),
+      rect(x - 12, y - 12, 24, 24, { fill, rx: 3 }),
+      text(x, y + 5, 'JS', { 'font-size': '12', 'font-weight': 'bold', fill: theme.card, 'text-anchor': 'middle' }),
     ]),
     'TypeScript': g([
-      rect(x - 10, y - 10, 20, 20, { fill: '#3178C6', rx: 3 }),
-      text(x, y + 4, 'TS', { 'font-size': '10', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
+      rect(x - 12, y - 12, 24, 24, { fill: '#3178C6', rx: 3 }),
+      text(x, y + 5, 'TS', { 'font-size': '12', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
     ]),
     'Laravel': g([
-      path(`M ${x} ${y - 10} L ${x + 10} ${y + 10} L ${x - 10} ${y + 10} Z`, { fill: '#FF2D20' }),
-      text(x, y + 4, 'L', { 'font-size': '12', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
+      path(`M ${x} ${y - 12} L ${x + 12} ${y + 12} L ${x - 12} ${y + 12} Z`, { fill: '#FF2D20' }),
+      text(x, y + 5, 'L', { 'font-size': '15', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
     ]),
     'FastAPI': g([
-      rect(x - 10, y - 10, 20, 20, { fill: '#009688', rx: 3 }),
-      text(x, y + 4, 'FA', { 'font-size': '9', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
+      rect(x - 12, y - 12, 24, 24, { fill: '#009688', rx: 3 }),
+      text(x, y + 5, 'FA', { 'font-size': '11', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
     ]),
     'LangChain': g([
-      circle(x, y, 10, { fill: '#1C3C3C' }),
-      text(x, y + 4, '⛓', { 'font-size': '12', 'text-anchor': 'middle' }),
+      circle(x, y, 12, { fill: '#1C3C3C' }),
+      text(x, y + 5, '⛓', { 'font-size': '15', 'text-anchor': 'middle' }),
     ]),
     'PostgreSQL': g([
-      rect(x - 10, y - 10, 20, 20, { fill: '#4169E1', rx: 3 }),
-      text(x, y + 4, 'PG', { 'font-size': '9', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
+      rect(x - 12, y - 12, 24, 24, { fill: '#4169E1', rx: 3 }),
+      text(x, y + 5, 'PG', { 'font-size': '11', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
     ]),
     'Redis': g([
-      rect(x - 10, y - 10, 20, 20, { fill: '#DC382D', rx: 3 }),
-      text(x, y + 4, 'R', { 'font-size': '12', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
+      rect(x - 12, y - 12, 24, 24, { fill: '#DC382D', rx: 3 }),
+      text(x, y + 5, 'R', { 'font-size': '15', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
     ]),
     'Docker': g([
-      path(`M ${x - 10} ${y - 5} L ${x + 10} ${y - 5} L ${x + 8} ${y + 8} L ${x - 8} ${y + 8} Z`, { fill: '#2496ED' }),
-      path(`M ${x - 6} ${y - 5} L ${x - 6} ${y + 5} M ${x} ${y - 5} L ${x} ${y + 5} M ${x + 6} ${y - 5} L ${x + 6} ${y + 5}`, { fill: 'none', stroke: '#fff', 'stroke-width': '2' }),
+      path(`M ${x - 12} ${y - 6} L ${x + 12} ${y - 6} L ${x + 10} ${y + 10} L ${x - 10} ${y + 10} Z`, { fill: '#2496ED' }),
+      path(`M ${x - 7} ${y - 6} L ${x - 7} ${y + 6} M ${x} ${y - 6} L ${x} ${y + 6} M ${x + 7} ${y - 6} L ${x + 7} ${y + 6}`, { fill: 'none', stroke: '#fff', 'stroke-width': '2.5' }),
     ]),
     'Linux': g([
-      circle(x, y, 10, { fill: '#FCC624' }),
-      text(x, y + 4, '🐧', { 'font-size': '12', 'text-anchor': 'middle' }),
+      circle(x, y, 12, { fill: '#FCC624' }),
+      text(x, y + 5, '🐧', { 'font-size': '15', 'text-anchor': 'middle' }),
     ]),
     'Git': g([
-      rect(x - 10, y - 10, 20, 20, { fill: '#F05032', rx: 3 }),
-      text(x, y + 4, 'Git', { 'font-size': '9', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
+      rect(x - 12, y - 12, 24, 24, { fill: '#F05032', rx: 3 }),
+      text(x, y + 5, 'Git', { 'font-size': '11', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
     ]),
     'GitHub Actions': g([
-      circle(x, y, 10, { fill: '#2088FF' }),
-      text(x, y + 4, '⚡', { 'font-size': '12', 'text-anchor': 'middle' }),
+      circle(x, y, 12, { fill: '#2088FF' }),
+      text(x, y + 5, '⚡', { 'font-size': '15', 'text-anchor': 'middle' }),
     ]),
     'Tailwind CSS': g([
-      rect(x - 10, y - 10, 20, 20, { fill: '#38B2AC', rx: 3 }),
-      text(x, y + 4, 'TW', { 'font-size': '9', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
+      rect(x - 12, y - 12, 24, 24, { fill: '#38B2AC', rx: 3 }),
+      text(x, y + 5, 'TW', { 'font-size': '11', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
     ]),
     'Node.js': g([
-      circle(x, y, 10, { fill: '#339933' }),
-      text(x, y + 4, '🟢', { 'font-size': '12', 'text-anchor': 'middle' }),
+      circle(x, y, 12, { fill: '#339933' }),
+      text(x, y + 5, '🟢', { 'font-size': '15', 'text-anchor': 'middle' }),
     ]),
   };
 
   return logos[name] || g([
-    rect(x - 8, y - 8, 16, 16, { fill, rx: 2 }),
-    text(x, y + 4, name.substring(0, 2).toUpperCase(), { 'font-size': '8', 'font-weight': 'bold', fill: theme.card, 'text-anchor': 'middle' }),
+    rect(x - 10, y - 10, 20, 20, { fill, rx: 2 }),
+    text(x, y + 5, name.substring(0, 2).toUpperCase(), { 'font-size': '10', 'font-weight': 'bold', fill: theme.card, 'text-anchor': 'middle' }),
   ]);
 }
 

@@ -50,7 +50,7 @@ async function main() {
       builder: (cfg, data, theme) => buildProjectsCards(cfg, theme)[i],
       themes: ['light', 'dark'],
       width: 630,
-      height: 280,
+      height: 310,
     })),
     // Link cards (3 small)
     ...config.links.map((l, i) => ({
