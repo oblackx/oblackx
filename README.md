@@ -119,7 +119,7 @@
 
 <!--STARTS_HERE_QUOTE_CARD-->
 <p align="center">
-    <img src="https://readme-daily-quotes.vercel.app/api?author=Ralph%20Johnson&quote=Before%20software%20can%20be%20reusable%20it%20first%20has%20to%20be%20usable%2E&theme=dark&bg_color=1a1b27&author_color=36BCF7&accent_color=36BCF7">
+    <img src="https://readme-daily-quotes.vercel.app/api?author=Martin%20Fowler&quote=Any%20fool%20can%20write%20code%20that%20a%20computer%20can%20understand%2E%20Good%20programmers%20write%20code%20that%20humans%20can%20understand%2E&theme=dark&bg_color=1a1b27&author_color=36BCF7&accent_color=36BCF7">
 </p>
 <!--ENDS_HERE_QUOTE_CARD-->
 
@@ -159,6 +159,7 @@
 - **Full-stack development**: Laravel, FastAPI, JavaFX
 - **Docker & CI/CD**: GitHub Actions, multi-stage builds, Testcontainers
 - **Open-source contribution** and maintainer workflows
+- **Collaborative pair-programming workflows** with GitHub PRs and co-authored commits
 
 ---
 
@@ -169,3 +170,4 @@
 <p align="center">
   <sub>Built with ❤️ by <a href="https://github.com/oblackx">Mohammed Amine ELBOUHALI</a> • Auto-updated daily via GitHub Actions • Last refresh: 2026-11-21</sub>
 </p>
+- Collaborative pair-programming workflows with GitHub PRs and co-authored commits
