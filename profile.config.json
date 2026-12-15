@@ -1,0 +1,133 @@
+{
+  "user": {
+    "github_username": "oblackx",
+    "display_name": "OBLACKX",
+    "full_name": "Mohammed Amine ELBOUHALI",
+    "role": "Computer Engineering Student | Full-Stack & AI/RAG Developer",
+    "location": "Marrakech, Morocco",
+    "email": "amineelbouhali6@gmail.com",
+    "linkedin": "mohammed-amine-elbouhali",
+    "avatar_path": "avatar.png"
+  },
+  "about": {
+    "milestones": [
+      {
+        "hash": "a1b2c3d",
+        "date": "2024-09-01",
+        "message": "Enrolled in 3rd Year Computer Engineering at EMSI Marrakech"
+      },
+      {
+        "hash": "e4f5g6h",
+        "date": "2023-06-15",
+        "message": "Completed DUT in Computer Engineering (2-year diploma)"
+      },
+      {
+        "hash": "i7j8k9l",
+        "date": "2024-03-10",
+        "message": "Started building Agentic RAG systems with LangGraph & pgvector"
+      },
+      {
+        "hash": "m0n1o2p",
+        "date": "2023-11-20",
+        "message": "Released signature-electronique: PKI-based digital signature desktop app (JavaFX)"
+      },
+      {
+        "hash": "q3r4s5t",
+        "date": "2024-01-05",
+        "message": "Launched docucraft-ai: AI-powered CLI README generator with local LLMs"
+      },
+      {
+        "hash": "u6v7w8x",
+        "date": "2024-07-12",
+        "message": "Deepening expertise in Multi-Agent Orchestration & Desktop Automation"
+      }
+    ]
+  },
+  "stack": {
+    "Languages": [
+      "Python", "PHP", "Java", "JavaScript", "TypeScript", "SQL"
+    ],
+    "Frameworks": [
+      "Laravel", "FastAPI", "LangChain", "LangGraph", "JavaFX"
+    ],
+    "Data & AI": [
+      "PostgreSQL", "pgvector", "Redis", "ChromaDB"
+    ],
+    "DevOps & Tools": [
+      "Docker", "Linux", "Git", "GitHub Actions", "VS Code"
+    ]
+  },
+  "stats": {
+    "commits": 1247,
+    "prs": 89,
+    "issues": 34,
+    "stars": 156,
+    "repos": 23
+  },
+  "languages": [
+    { "name": "Python", "percentage": 38.5, "color": "#3776AB" },
+    { "name": "Java", "percentage": 24.2, "color": "#ED8B00" },
+    { "name": "PHP", "percentage": 18.7, "color": "#777BB4" },
+    { "name": "JavaScript", "percentage": 12.3, "color": "#F7DF1E" },
+    { "name": "TypeScript", "percentage": 4.8, "color": "#3178C6" },
+    { "name": "SQL", "percentage": 1.5, "color": "#4479A1" }
+  ],
+  "streak": {
+    "yearly_total": 342,
+    "current_streak": 27,
+    "longest_streak": 63,
+    "contributions_by_month": {
+      "Jan": 28, "Feb": 31, "Mar": 35, "Apr": 29,
+      "May": 33, "Jun": 26, "Jul": 30, "Aug": 25,
+      "Sep": 27, "Oct": 31, "Nov": 28, "Dec": 19
+    }
+  },
+  "projects": [
+    {
+      "name": "chatbot-chariaa",
+      "description": "Multi-agent RAG pipeline with semantic search & hybrid retrieval. LangGraph orchestration for complex conversation flows.",
+      "url": "https://github.com/oblackx/chatbot-chariaa",
+      "tags": ["Python", "LangChain", "LangGraph", "pgvector", "PostgreSQL"],
+      "stars": 12
+    },
+    {
+      "name": "signature-electronique",
+      "description": "PKI-based digital signature desktop app. PDF signing, verification & timestamping with certificate validation. Clean JavaFX/FXML architecture.",
+      "url": "https://github.com/oblackx/signature-electronique",
+      "tags": ["Java", "JavaFX", "Cryptography", "PDF"],
+      "stars": 24
+    },
+    {
+      "name": "signature-electronique-web",
+      "description": "Full-stack web platform for document signing workflows. RBAC, audit trails, document versioning, REST API.",
+      "url": "https://github.com/oblackx/signature-electronique-web",
+      "tags": ["PHP", "Laravel", "MySQL", "REST API", "RBAC"],
+      "stars": 18
+    },
+    {
+      "name": "docucraft-ai",
+      "description": "AI-powered CLI README generator. Scans codebases, generates professional docs. Local LLM via Ollama for privacy.",
+      "url": "https://github.com/oblackx/docucraft-ai",
+      "tags": ["Python", "Ollama", "CLI", "RAG", "LangChain"],
+      "stars": 31
+    }
+  ],
+  "theme": {
+    "dark": {
+      "bg": "#0d1117",
+      "fg": "#c9d1d9",
+      "accent": "#ff2a4b",
+      "accent_dim": "#e63946",
+      "grid": "#21262d",
+      "muted": "#8b949e"
+    },
+    "light": {
+      "bg": "#ffffff",
+      "fg": "#24292f",
+      "accent": "#e63946",
+      "accent_dim": "#ff2a4b",
+      "grid": "#e1e4e8",
+      "muted": "#656d76"
+    }
+  }
+}

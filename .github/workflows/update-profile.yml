@@ -1,0 +1,55 @@
+name: Update Profile README
+
+on:
+  schedule:
+    # Run daily at 02:00 UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:  # Allow manual trigger
+  push:
+    paths:
+      - 'profile.config.json'
+      - 'generate_readme.py'
+      - 'svg_generators.py'
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          pip install pillow requests --quiet
+
+      - name: Fetch GitHub Stats (if token available)
+        id: fetch-stats
+        if: env.GITHUB_TOKEN != ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/fetch_github_stats.py || echo "Stats fetch failed, using fallback values"
+
+      - name: Generate README
+        run: |
+          python generate_readme.py
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/ profile.config.json
+          git diff --staged --quiet || git commit -m "chore: update profile README 📊 $(date +'%Y-%m-%d')"
+          git push
