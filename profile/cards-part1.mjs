@@ -161,7 +161,7 @@ function getCrimsonShades(theme, isDark) {
 
 /**
  * Card 1: Header (1280x420)
- * Left: 40x40 mosaic avatar ~340x340px at (40, 40), 8.5px cell pitch
+ * Left: 24x24 mosaic avatar ~288x288px at (40, 40), 12px cell pitch (optimized from 40x40)
  * Right: OBLACKX 5x7 pixel font aligned with avatar top, role + location below
  */
 export async function buildHeaderCard(config, githubData, themeName) {
@@ -171,10 +171,10 @@ export async function buildHeaderCard(config, githubData, themeName) {
   const H = 420;
   const isSample = githubData.sampleData === true;
 
-  // Avatar: 40x40 grid, ~340x340px, cellSize = 8.5px, at (40, 40)
-  const gridSize = 40;
-  const cellSize = 8.5;
-  const avatarSize = gridSize * cellSize; // 340px
+  // Avatar: 24x24 grid, ~288x288px, cellSize = 12px, at (40, 40) - optimized for smaller SVG
+  const gridSize = 24;
+  const cellSize = 12;
+  const avatarSize = gridSize * cellSize; // 288px
   const avatarX = 40;
   const avatarY = 40;
 

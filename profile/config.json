@@ -1,7 +1,7 @@
 {
   "github": {
     "username": "oblackx",
-    "defaultBranch": "master"
+    "defaultBranch": "main"
   },
   "profile": {
     "name": "OBLACKX",
@@ -48,6 +48,13 @@
       "description": "AI-powered CLI README generator that scans codebases using local LLMs via Ollama.",
       "language": "Python",
       "tags": ["Ollama", "CLI", "LLM"]
+    },
+    {
+      "name": "guessing-game",
+      "url": "https://github.com/oblackx/guessing-game",
+      "description": "Interactive number guessing game with multiple difficulty levels and statistics tracking.",
+      "language": "Python",
+      "tags": ["CLI", "Game", "Python"]
     }
   ],
   "links": [
