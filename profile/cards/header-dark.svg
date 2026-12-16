@@ -208,7 +208,7 @@
               <animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.9050000000000002s" fill="freeze" calcMode="spline" keySplines="0.16 1 0.3 1" />
             </rect><rect class="name-square" x="755" y="107" width="8" height="8" fill="#FBF3EC" opacity="0" rx="0.5">
               <animate attributeName="opacity" values="0;1" dur="0.3s" begin="1.9050000000000002s" fill="freeze" calcMode="spline" keySplines="0.16 1 0.3 1" />
-            </rect><text x="420" y="251.25" font-family="JetBrains Mono, monospace" font-size="22" font-weight="500" fill="#A98F8B" class="role-text anim"></text><tspan fill="#FBF3EC">Computer Engineering Student | Full-Stack &amp; AI/RAG Developer</tspan><text x="420" y="287.25" font-family="JetBrains Mono, monospace" font-size="18" fill="#A98F8B" class="loc-text anim"></text><tspan fill="#FBF3EC">■ </tspan><tspan fill="#FBF3EC">Marrakech, Morocco</tspan><text x="1180" y="20" font-family="JetBrains Mono, monospace" font-size="10" fill="#A98F8B" text-anchor="end" opacity="0.7">Sample data</text><style><![CDATA[
+            </rect><text x="420" y="251.25" font-family="JetBrains Mono, monospace" font-size="22" font-weight="500" fill="#A98F8B" class="role-text anim"></text><tspan fill="#FBF3EC">Computer Engineering Student | Full-Stack &amp; AI/RAG Developer</tspan><text x="420" y="287.25" font-family="JetBrains Mono, monospace" font-size="18" fill="#A98F8B" class="loc-text anim"></text><tspan fill="#FBF3EC">■ </tspan><tspan fill="#FBF3EC">Marrakech, Morocco</tspan><style><![CDATA[
     .anim { animation: none; opacity: 0; }
     @keyframes sweep {
       0% { opacity: 0; transform: translateX(-20px); }
