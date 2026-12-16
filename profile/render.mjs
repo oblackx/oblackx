@@ -143,33 +143,23 @@ function generateReadme(config, generated) {
   lines.push(picture('header', `${config.profile.name} Banner`, '100%'));
   lines.push('');
 
-  // About
-  lines.push('## About');
-  lines.push('');
+  // About (no ## heading - card has its own terminal title bar)
   lines.push(picture('about', 'Git Log History', '100%'));
   lines.push('');
 
-  // Stack
-  lines.push('## Stack');
-  lines.push('');
+  // Stack (no ## heading - card has its own terminal title bar)
   lines.push(picture('stack', 'Tech Stack', '100%'));
   lines.push('');
 
-  // Stats & Languages pair
-  lines.push('## Statistics');
-  lines.push('');
+  // Stats & Languages pair (no ## heading)
   lines.push(pair('stats', 'languages', 'Repository Stats', 'Top Languages'));
   lines.push('');
 
-  // Streak
-  lines.push('## Contribution Streak');
-  lines.push('');
+  // Streak (no ## heading - card has its own terminal title bar)
   lines.push(picture('streak', 'Yearly Contribution Graph & Streaks', '100%'));
   lines.push('');
 
-  // Projects
-  lines.push('## Projects');
-  lines.push('');
+  // Projects (no ## heading - projects-heading card has its own terminal title bar)
   lines.push(picture('projects-heading', 'Pinned Repositories', '100%'));
   lines.push('');
 
@@ -190,9 +180,7 @@ function generateReadme(config, generated) {
     lines.push('');
   }
 
-  // Links
-  lines.push('## Connect');
-  lines.push('');
+  // Links (no ## heading - each link card is self-contained)
   lines.push(quarterRow(
     config.links.map((l, i) => ({ id: `link-${l.label.toLowerCase()}`, alt: l.label }))
   ));

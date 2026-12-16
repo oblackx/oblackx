@@ -13,6 +13,7 @@ const WIDTH_FULL_LOCAL = WIDTH_FULL;
 /**
  * Card 4: Stats (630x350) - half width
  * Towers of stacked blocks for commits, PRs, issues, stars, repos
+ * Fixed: proper top padding (y >= 80) for bar towers and value labels to avoid title overlap
  */
 export function buildStatsCard(config, githubData, themeName) {
   const theme = COLORS[themeName];
@@ -33,10 +34,11 @@ export function buildStatsCard(config, githubData, themeName) {
   const colWidth = 100;
   const gapX = 20;
   const startX = (W - (stats.length * colWidth + (stats.length - 1) * gapX)) / 2;
-  const baseY = H - 60;
-  const maxHeight = 220;
+  const baseY = H - 50;
+  const maxHeight = 220; // Towers max height
   const blockH = 12;
   const blockGap = 2;
+  const minTowerTopY = 96; // Minimum Y for tower tops, so value labels at y >= 80 (below title at y=38)
 
   const cycleDuration = 11;
 
@@ -59,7 +61,7 @@ export function buildStatsCard(config, githubData, themeName) {
   let inner = '';
   inner += cardBackground(W, H, theme);
 
-  // Title - INCREASED to 22px
+  // Title
   inner += text(30, 38, '$ gh api user --jq stats', {
     'font-family': 'JetBrains Mono, monospace',
     'font-size': '22',
@@ -70,8 +72,13 @@ export function buildStatsCard(config, githubData, themeName) {
   // Stats columns
   stats.forEach((stat, i) => {
     const x = startX + i * (colWidth + gapX);
-    const numBlocks = Math.max(1, Math.ceil(Math.log10(stat.value + 1) / Math.log10(maxVal + 1) * (maxHeight / (blockH + blockGap))));
-    const actualBlocks = Math.min(numBlocks, Math.ceil(maxHeight / (blockH + blockGap)));
+
+    // Calculate tower height based on value, but cap so top stays at minTowerTopY
+    const maxBlocks = Math.floor((baseY - minTowerTopY) / (blockH + blockGap));
+    const numBlocks = Math.max(1, Math.min(maxBlocks, Math.ceil(Math.log10(stat.value + 1) / Math.log10(maxVal + 1) * maxBlocks)));
+    const actualBlocks = Math.min(numBlocks, maxBlocks);
+
+    const towerTopY = baseY - actualBlocks * (blockH + blockGap);
 
     // Build tower blocks
     for (let b = 0; b < actualBlocks; b++) {
@@ -87,8 +94,8 @@ export function buildStatsCard(config, githubData, themeName) {
       });
     }
 
-    // Value on top - INCREASED to 22px
-    inner += text(x + colWidth / 2, baseY - actualBlocks * (blockH + blockGap) - 12, stat.value.toLocaleString(), {
+    // Value on top - positioned at tower top with padding
+    inner += text(x + colWidth / 2, towerTopY - 16, stat.value.toLocaleString(), {
       'font-family': 'JetBrains Mono, monospace',
       'font-size': '22',
       'font-weight': 'bold',
@@ -98,7 +105,7 @@ export function buildStatsCard(config, githubData, themeName) {
       style: `animation-delay: ${i * 0.15 + actualBlocks * 0.04 + 0.1}s;`,
     });
 
-    // Icon + label - INCREASED to 17px
+    // Icon + label
     inner += text(x + colWidth / 2, baseY + 35, '', {
       'font-family': 'JetBrains Mono, monospace',
       'font-size': '17',

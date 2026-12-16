@@ -3,21 +3,15 @@
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/header-light.svg" alt="OBLACKX Banner" width="100%">
 </picture>
 
-## About
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/about-dark.svg">
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/about-light.svg" alt="Git Log History" width="100%">
 </picture>
 
-## Stack
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/stack-dark.svg">
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/stack-light.svg" alt="Tech Stack" width="100%">
 </picture>
-
-## Statistics
 
 <table width="100%">
   <tr>
@@ -32,14 +26,10 @@
   </tr>
 </table>
 
-## Contribution Streak
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/streak-dark.svg">
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/streak-light.svg" alt="Yearly Contribution Graph & Streaks" width="100%">
 </picture>
-
-## Projects
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/projects-heading-dark.svg">
@@ -71,8 +61,6 @@
 </picture></td>
   </tr>
 </table>
-
-## Connect
 
 <table width="100%"><tr><td width="23%" align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-instagram-dark.svg">
