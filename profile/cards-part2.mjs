@@ -397,12 +397,12 @@ export function buildStreakCard(config, githubData, themeName) {
       'stroke-width': '1',
       rx: '8',
     }),
-    // Total Contributions (top, centered)
-    statText(panelX + panelW / 2, panelY + 32, '▓ Total Contributions', ` ${totalContrib.toLocaleString()}`, 0.5, 'middle'),
-    // Current Streak (bottom left)
-    statText(panelX + 30, panelY + 68, '▓ Current Streak', ` ${currentStreak} days`, 0.6, 'start'),
-    // Longest Streak (bottom right) - text-anchor: end
-    statText(panelX + panelW - 30, panelY + 68, '▓ Longest Streak', ` ${longestStreak} days`, 0.7, 'end'),
+    // Total Contributions (top, centered in full card width)
+    statText(W / 2, panelY + 32, '▓ Total Contributions', ` ${totalContrib.toLocaleString()}`, 0.5, 'middle'),
+    // Current Streak (bottom left) - positioned at ~20% of card width
+    statText(260, panelY + 68, '▓ Current Streak', ` ${currentStreak} days`, 0.6, 'start'),
+    // Longest Streak (bottom right) - positioned at ~80% of card width
+    statText(1020, panelY + 68, '▓ Longest Streak', ` ${longestStreak} days`, 0.7, 'end'),
   ]);
 
   // Intensity legend - INCREASED to 12px
