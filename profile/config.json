@@ -7,7 +7,7 @@
     "name": "OBLACKX",
     "role": "Computer Engineering Student | Full-Stack & AI/RAG Developer",
     "location": "Marrakech, Morocco",
-    "avatar": "profile/avatar.jpg"
+    "avatar": "profile/assets/gemini-1.jpeg"
   },
   "about": [
     { "message": "Building Multi-Agent RAG & CLI automation tools", "date": "2024-12-01" },

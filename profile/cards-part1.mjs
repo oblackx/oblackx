@@ -344,6 +344,7 @@ function generateAvatarPattern(gridSize, squares) {
  * Single-line commits: connected vertical crimson line, hollow square HEAD node,
  * solid crimson dots for older commits, short hash, (HEAD -> main) tag, commit message
  * Right-aligned: commit date
+ * Top-right: gemini-2 as subtle decorative accent
  */
 export function buildAboutCard(config, githubData, themeName) {
   const theme = COLORS[themeName];
@@ -351,6 +352,12 @@ export function buildAboutCard(config, githubData, themeName) {
   const W = WIDTH_FULL;
   const H = 420;
   const isSample = githubData.sampleData === true;
+
+  // Asset URLs (raw.githubusercontent.com) for Gemini images
+  const username = config.github.username;
+  const branch = config.github.defaultBranch;
+  const assetBase = `https://raw.githubusercontent.com/${username}/${username}/${branch}/profile/assets`;
+  const gemini2Url = `${assetBase}/gemini-2.jpeg`;
 
   const about = config.about;
   const lineX = 80;
@@ -490,6 +497,10 @@ export function buildAboutCard(config, githubData, themeName) {
     inner += sampleDataBadge(W, theme);
   }
 
+  // Add gemini-2 as subtle decorative accent in top-right area
+  // Small corner image ~120x120px with low opacity
+  inner += `<image href="${gemini2Url}" x="${W - 160}" y="30" width="120" height="120" opacity="0.15" preserveAspectRatio="xMidYMid slice" />`;
+
   inner += styleTag(css + reducedMotionMedia());
 
   return svgWrapper(W, H, inner);
@@ -500,6 +511,7 @@ export function buildAboutCard(config, githubData, themeName) {
  * Terminal card with header bar: ■ stack + ls ~/stack | wc -l 16
  * 8 square tiles per row (2 rows = 16), ~135x135px each
  * Large centered icon on top (44x44px), tech name centered underneath (14px)
+ * Bottom-right: gemini-3 as subtle decorative accent
  */
 export function buildStackCard(config, githubData, themeName) {
   const theme = COLORS[themeName];
@@ -507,6 +519,11 @@ export function buildStackCard(config, githubData, themeName) {
   const W = WIDTH_FULL;
   const H = 420;
   const isSample = githubData.sampleData === true;
+
+  const username = config.github.username;
+  const branch = config.github.defaultBranch;
+  const assetBase = `https://raw.githubusercontent.com/${username}/${username}/${branch}/profile/assets`;
+  const gemini3Url = `${assetBase}/gemini-3.jpeg`;
 
   const stack = config.stack;
   const tilesPerRow = 8;
@@ -599,6 +616,9 @@ export function buildStackCard(config, githubData, themeName) {
   if (isSample) {
     inner += sampleDataBadge(W, theme);
   }
+
+  // Add gemini-3 as subtle decorative accent in bottom-right area
+  inner += `<image href="${gemini3Url}" x="${W - 180}" y="${H - 180}" width="150" height="150" opacity="0.12" preserveAspectRatio="xMidYMid slice" />`;
 
   inner += styleTag(css + reducedMotionMedia());
 
