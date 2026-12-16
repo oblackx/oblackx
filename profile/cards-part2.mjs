@@ -376,13 +376,14 @@ export function buildStreakCard(config, githubData, themeName) {
   const panelX = (W - panelW) / 2;
 
   // Helper to create text with tspan inside
-  const statText = (x, y, label, value, delay) => {
+  const statText = (x, y, label, value, delay, anchor = 'start') => {
     const attrs = {
       'font-family': 'JetBrains Mono, monospace',
       'font-size': '17',
       fill: theme.secondaryText,
       class: 'stat-box anim',
       style: `animation-delay: ${delay}s;`,
+      'text-anchor': anchor,
     };
     // Build text with tspan inside
     const a = Object.entries(attrs).map(([k, v]) => `${k}="${esc(v)}"`).join(' ');
@@ -396,12 +397,12 @@ export function buildStreakCard(config, githubData, themeName) {
       'stroke-width': '1',
       rx: '8',
     }),
-    // Total Contributions
-    statText(panelX + 25, panelY + 32, '▓ Total Contributions', ` ${totalContrib.toLocaleString()}`, 0.5),
-    // Current Streak
-    statText(panelX + 25, panelY + 68, '▓ Current Streak', ` ${currentStreak} days`, 0.6),
-    // Longest Streak
-    statText(panelX + 230, panelY + 68, '▓ Longest Streak', ` ${longestStreak} days`, 0.7),
+    // Total Contributions (top, centered)
+    statText(panelX + panelW / 2, panelY + 32, '▓ Total Contributions', ` ${totalContrib.toLocaleString()}`, 0.5, 'middle'),
+    // Current Streak (bottom left)
+    statText(panelX + 30, panelY + 68, '▓ Current Streak', ` ${currentStreak} days`, 0.6, 'start'),
+    // Longest Streak (bottom right) - text-anchor: end
+    statText(panelX + panelW - 30, panelY + 68, '▓ Longest Streak', ` ${longestStreak} days`, 0.7, 'end'),
   ]);
 
   // Intensity legend - INCREASED to 12px
