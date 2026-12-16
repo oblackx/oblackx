@@ -59,14 +59,15 @@ async function processAvatarToGrid(avatarPath, gridSize = 40, shadeLevels = 7) {
         const idx = y * info.width + x;
         const pixelValue = data[idx];
 
-        // Vignette: fade out at edges to create clean face silhouette
+        // Vignette: fade out at edges to create clean face silhouette (no red halo)
         const dx = (x - gridSize / 2 + 0.5) / (gridSize / 2);
         const dy = (y - gridSize / 2 + 0.5) / (gridSize / 2);
         const distFromCenter = Math.sqrt(dx * dx + dy * dy);
 
         let adjustedValue = pixelValue;
-        if (distFromCenter > 0.72) {
-          const fade = Math.max(0, 1 - (distFromCenter - 0.72) / 0.38);
+        if (distFromCenter > 0.6) {
+          // Start vignette earlier (0.6), fade more aggressively over 0.45 radius
+          const fade = Math.max(0, 1 - (distFromCenter - 0.6) / 0.45);
           adjustedValue = pixelValue * fade + 255 * (1 - fade);
         }
 
