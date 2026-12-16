@@ -131,17 +131,18 @@ function generateFallbackAvatarPattern(gridSize, shadeLevels) {
  * Get 7 shades of crimson/red for the theme (light and dark compatible)
  * Index 0 = lightest (background/empty), 6 = darkest (deepest shadow)
  * Light mode: 0=#F1E2DD (light bg) → 6=#9A0B10 (deep crimson)
- * Dark mode:  0=#24100F (dark bg)  → 6=#FF5A5E (bright crimson)
+ * Dark mode:  0=#140A0B (card bg)  → 6=#FF5A5E (bright crimson)
+ * Note: shade 0 is not used for empty squares (uses theme.card directly)
  */
 function getCrimsonShades(theme, isDark) {
   if (isDark) {
     return [
-      '#24100F',  // 0 - dark background (empty squares)
-      '#3D1518',  // 1 - very dark
-      '#5A0D12',  // 2 - dark
-      '#7A1016',  // 3 - medium
-      '#9A1218',  // 4 - medium-light
-      '#E1141A',  // 5 - bright crimson
+      '#140A0B',  // 0 - card background (unused for empty, uses theme.card directly)
+      '#3A1A1D',  // 1 - dark crimson (visible on dark bg)
+      '#5A1E22',  // 2 - medium-dark crimson
+      '#8B2E2E',  // 3 - medium crimson
+      '#C4423D',  // 4 - bright crimson
+      '#E85D4A',  // 5 - lighter crimson
       '#FF5A5E',  // 6 - brightest highlight
     ];
   } else {
@@ -237,9 +238,9 @@ export async function buildHeaderCard(config, githubData, themeName) {
         const color = crimsonShades[Math.min(shade, crimsonShades.length - 1)];
         avatarGridSvg += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="${color}" rx="0.5" class="avatar-cell" style="animation-delay: ${delay};" />`;
       } else {
-        // Empty/background square uses the theme's lightest shade (index 0)
-        const bgColor = crimsonShades[0];
-        avatarGridSvg += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="${bgColor}" rx="0.5" class="avatar-cell" style="animation-delay: ${delay};" />`;
+        // Empty/background square uses the card background color (not crimson shade 0)
+        // This prevents the red strip artifact in dark mode
+        avatarGridSvg += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="${theme.card}" rx="0.5" class="avatar-cell" style="animation-delay: ${delay};" />`;
       }
     }
   }
