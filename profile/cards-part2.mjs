@@ -551,10 +551,11 @@ function wrapText(text, maxChars) {
 
 /**
  * Card 8: Links (3 small buttons) - 3 equal-width buttons at ~32% each
+ * Text centered for better scaling on GitHub profile (prevents clipping)
  */
 export function buildLinksCards(config, themeName) {
   const theme = COLORS[themeName];
-  const W = 280;
+  const W = 300; // Slightly wider for longer labels like "LinkedIn"
   const H = 80;
   const links = config.links;
 
@@ -572,10 +573,10 @@ export function buildLinksCards(config, themeName) {
     const iconSvg = getLinkIcon(link.icon, theme);
 
     // Icon size 20x20, centered vertically at H/2 = 40
-    // Place icon at x=40 (left padding), text starts at x=75
-    const iconX = 40;
+    // Place icon at x=35, text centered at W/2 for better scaling
+    const iconX = 35;
     const iconY = H / 2; // 40 - vertical center
-    const textX = 75;
+    const textX = W / 2; // Centered text
     const textY = H / 2 + 5; // Slightly below center for optical centering
 
     let inner = '';
@@ -590,12 +591,13 @@ export function buildLinksCards(config, themeName) {
       }),
       // Icon - centered vertically, positioned at iconX
       g([iconSvg], { transform: `translate(${iconX}, ${iconY})` }),
-      // Label text
+      // Label text - centered with text-anchor middle
       text(textX, textY, link.label, {
         'font-family': 'JetBrains Mono, monospace',
-        'font-size': '21',
+        'font-size': '20',
         'font-weight': '500',
         fill: theme.text,
+        'text-anchor': 'middle',
       }),
     ]);
 

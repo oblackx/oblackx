@@ -62,18 +62,18 @@
   </tr>
 </table>
 
-<div align="center"><a href="https://github.com/oblackx/guessing-game" target="_blank" rel="noopener noreferrer"><picture>
+<table width="100%"><tr><td align="center"><a href="https://github.com/oblackx/guessing-game" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-5-dark.svg?v=4">
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-5-light.svg?v=4" alt="guessing-game" width="49%">
-</picture></a></div>
+</picture></a></td></tr></table>
 
-<table width="100%"><tr><td width="32%" align="center"><a href="https://github.com/oblackx" target="_blank" rel="noopener noreferrer"><picture>
+<table width="100%"><tr><td width="33%" align="center"><a href="https://github.com/oblackx" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-github-dark.svg?v=4">
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-github-light.svg?v=4" alt="GitHub" width="100%">
-</picture></a></td><td width="32%" align="center"><a href="https://linkedin.com/in/mohammed-amine-elbouhali" target="_blank" rel="noopener noreferrer"><picture>
+</picture></a></td><td width="33%" align="center"><a href="https://linkedin.com/in/mohammed-amine-elbouhali" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-linkedin-dark.svg?v=4">
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-linkedin-light.svg?v=4" alt="LinkedIn" width="100%">
-</picture></a></td><td width="32%" align="center"><a href="mailto:amineelbouhali6@gmail.com" target="_blank" rel="noopener noreferrer"><picture>
+</picture></a></td><td width="33%" align="center"><a href="mailto:amineelbouhali6@gmail.com" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-email-dark.svg?v=4">
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-email-light.svg?v=4" alt="Email" width="100%">
 </picture></a></td></tr></table>

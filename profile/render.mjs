@@ -52,12 +52,12 @@ async function main() {
       width: 630,
       height: 310,
     })),
-    // Link cards (3 small)
+    // Link cards (3 small) - 300px wide for better text fit
     ...config.links.map((l, i) => ({
       id: `link-${l.label.toLowerCase()}`,
       builder: (cfg, data, theme) => buildLinksCards(cfg, theme)[i],
       themes: ['light', 'dark'],
-      width: 280,
+      width: 300,
       height: 80,
     })),
   ];
@@ -150,10 +150,10 @@ function generateReadme(config, generated) {
 </table>`;
   }
 
-  // Helper for 3 equal-width items (~32% each)
+  // Helper for 3 equal-width items (33% each to fill row)
   function thirdRow(items) {
     const cells = items.map(({ id, alt, url }) =>
-      `<td width="32%" align="center">${clickablePicture(id, alt, url, '100%')}</td>`
+      `<td width="33%" align="center">${clickablePicture(id, alt, url, '100%')}</td>`
     ).join('');
     return `<table width="100%"><tr>${cells}</tr></table>`;
   }
@@ -190,8 +190,8 @@ function generateReadme(config, generated) {
     if (right) {
       lines.push(projectPair(i, i + 1));
     } else {
-      // Single project centered
-      lines.push(`<div align="center">${clickablePicture(`project-${i + 1}`, left.name, left.url, '49%')}</div>`);
+      // Single project - use full-width table row for consistent alignment
+      lines.push(`<table width="100%"><tr><td align="center">${clickablePicture(`project-${i + 1}`, left.name, left.url, '49%')}</td></tr></table>`);
     }
     lines.push('');
   }
