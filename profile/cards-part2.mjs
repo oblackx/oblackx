@@ -7,6 +7,9 @@ import {
   staggerBegin, squareGrid, svgWrapper, cardBackground, sampleDataBadge, reducedMotionMedia,
 } from './svg-helpers.mjs';
 
+// Import simple-icons for real brand SVG paths
+import * as simpleIcons from 'simple-icons';
+
 // Local alias for WIDTH_FULL
 const WIDTH_FULL_LOCAL = WIDTH_FULL;
 
@@ -747,15 +750,32 @@ function generateSampleYear() {
 }
 
 function getLinkIcon(name, theme) {
-  const size = 20;
+  const size = 20; // Target size 20x20
   const fill = theme.text;
 
-  const icons = {
-    github: `<path d="M 0 10 C 0 4.5 4.5 0 10 0 C 15.5 0 20 4.5 20 10 C 20 15.5 15.5 20 10 20 C 4.5 20 0 15.5 0 10 Z" fill="${fill}" transform="translate(-10, -10) scale(0.8)"/>`,
-    linkedin: `<rect x="-10" y="-10" width="20" height="20" rx="3" fill="${fill}"/><text x="0" y="4" font-size="12" text-anchor="middle" fill="#fff">in</text>`,
-    mail: `<path d="M -12 -8 L 0 4 L 12 -8 L 12 8 L -12 8 Z" fill="none" stroke="${fill}" stroke-width="2"/><path d="M -10 -6 L 0 4 L 10 -6" fill="none" stroke="${fill}" stroke-width="1.5"/>`,
+  // Map config icon names to simple-icons slugs
+  const iconMap = {
+    github: 'github',
+    linkedin: 'linkedin',
+    mail: 'gmail',
   };
 
-  // Return icon centered at (0,0) with size 20x20
-  return icons[name] || `<circle cx="0" cy="0" r="10" fill="${fill}"/>`;
+  const slug = iconMap[name];
+  if (!slug || !simpleIcons[`si${slug.charAt(0).toUpperCase() + slug.slice(1)}`]) {
+    // Fallback: simple circle
+    return `<circle cx="0" cy="0" r="10" fill="${fill}"/>`;
+  }
+
+  const iconKey = `si${slug.charAt(0).toUpperCase() + slug.slice(1)}`;
+  const icon = simpleIcons[iconKey];
+
+  const pathData = icon.path;
+  const brandColor = '#' + icon.hex;
+
+  // Scale from 24x24 viewBox to 20x20
+  const scale = size / 24;
+  const tx = -12 * scale; // Center at 0,0
+  const ty = -12 * scale;
+
+  return `<path d="${pathData}" fill="${brandColor}" transform="translate(${tx}, ${ty}) scale(${scale})"/>`;
 }

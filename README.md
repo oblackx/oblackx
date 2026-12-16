@@ -38,40 +38,40 @@
 
 <table width="100%">
   <tr>
-    <td width="49%" align="center"><picture>
+    <td width="49%" align="center"><a href="https://github.com/oblackx/chatbot-chariaa" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-1-dark.svg">
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-1-light.svg" alt="chatbot-chariaa" width="100%">
-</picture></td>
-    <td width="49%" align="center"><picture>
+</picture></a></td>
+    <td width="49%" align="center"><a href="https://github.com/oblackx/signature-electronique" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-2-dark.svg">
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-2-light.svg" alt="signature-electronique" width="100%">
-</picture></td>
+</picture></a></td>
   </tr>
 </table>
 
 <table width="100%">
   <tr>
-    <td width="49%" align="center"><picture>
+    <td width="49%" align="center"><a href="https://github.com/oblackx/signature-electronique-web" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-3-dark.svg">
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-3-light.svg" alt="signature-electronique-web" width="100%">
-</picture></td>
-    <td width="49%" align="center"><picture>
+</picture></a></td>
+    <td width="49%" align="center"><a href="https://github.com/oblackx/docucraft-ai" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-4-dark.svg">
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/project-4-light.svg" alt="docucraft-ai" width="100%">
-</picture></td>
+</picture></a></td>
   </tr>
 </table>
 
-<table width="100%"><tr><td width="32%" align="center"><picture>
+<table width="100%"><tr><td width="32%" align="center"><a href="https://github.com/oblackx" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-github-dark.svg">
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-github-light.svg" alt="GitHub" width="100%">
-</picture></td><td width="32%" align="center"><picture>
+</picture></a></td><td width="32%" align="center"><a href="https://linkedin.com/in/mohammed-amine-elbouhali" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-linkedin-dark.svg">
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-linkedin-light.svg" alt="LinkedIn" width="100%">
-</picture></td><td width="32%" align="center"><picture>
+</picture></a></td><td width="32%" align="center"><a href="mailto:amineelbouhali6@gmail.com" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-email-dark.svg">
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-email-light.svg" alt="Email" width="100%">
-</picture></td></tr></table>
+</picture></a></td></tr></table>
 
 ---
 

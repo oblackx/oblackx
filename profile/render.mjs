@@ -121,6 +121,12 @@ function generateReadme(config, generated) {
 </picture>`;
   }
 
+  // Helper for clickable picture (wrapped in <a>)
+  function clickablePicture(cardId, alt, url, width = '100%') {
+    const pic = picture(cardId, alt, width);
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer">${pic}</a>`;
+  }
+
   // Helper for half-width pair
   function pair(leftId, rightId, leftAlt, rightAlt) {
     return `<table width="100%">
@@ -131,18 +137,22 @@ function generateReadme(config, generated) {
 </table>`;
   }
 
-  // Helper for quarter-width row (4 items)
-  function quarterRow(items) {
-    const cells = items.map(({ id, alt }) =>
-      `<td width="23%" align="center">${picture(id, alt, '100%')}</td>`
-    ).join('');
-    return `<table width="100%"><tr>${cells}</tr></table>`;
+  // Helper for clickable project pair
+  function projectPair(leftIdx, rightIdx) {
+    const left = config.projects[leftIdx];
+    const right = config.projects[rightIdx];
+    return `<table width="100%">
+  <tr>
+    <td width="49%" align="center">${clickablePicture(`project-${leftIdx + 1}`, left.name, left.url, '100%')}</td>
+    <td width="49%" align="center">${clickablePicture(`project-${rightIdx + 1}`, right.name, right.url, '100%')}</td>
+  </tr>
+</table>`;
   }
 
   // Helper for 3 equal-width items (~32% each)
   function thirdRow(items) {
-    const cells = items.map(({ id, alt }) =>
-      `<td width="32%" align="center">${picture(id, alt, '100%')}</td>`
+    const cells = items.map(({ id, alt, url }) =>
+      `<td width="32%" align="center">${clickablePicture(id, alt, url, '100%')}</td>`
     ).join('');
     return `<table width="100%"><tr>${cells}</tr></table>`;
   }
@@ -171,26 +181,23 @@ function generateReadme(config, generated) {
   lines.push(picture('projects-heading', 'Pinned Repositories', '100%'));
   lines.push('');
 
-  // Project cards in pairs
+  // Project cards in pairs - wrapped in <a> for clickability
   for (let i = 0; i < config.projects.length; i += 2) {
     const left = config.projects[i];
     const right = config.projects[i + 1];
 
     if (right) {
-      lines.push(pair(
-        `project-${i + 1}`, `project-${i + 2}`,
-        left.name, right.name
-      ));
+      lines.push(projectPair(i, i + 1));
     } else {
       // Single project centered
-      lines.push(`<div align="center">${picture(`project-${i + 1}`, left.name, '49%')}</div>`);
+      lines.push(`<div align="center">${clickablePicture(`project-${i + 1}`, left.name, left.url, '49%')}</div>`);
     }
     lines.push('');
   }
 
-  // Links (no ## heading - each link card is self-contained) - 3 equal-width buttons
+  // Links (no ## heading - each link card is self-contained) - 3 equal-width buttons, clickable
   lines.push(thirdRow(
-    config.links.map((l, i) => ({ id: `link-${l.label.toLowerCase()}`, alt: l.label }))
+    config.links.map((l, i) => ({ id: `link-${l.label.toLowerCase()}`, alt: l.label, url: l.url }))
   ));
   lines.push('');
 

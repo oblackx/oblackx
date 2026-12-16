@@ -12,6 +12,8 @@ import {
   svgWrapper, cardBackground, sampleDataBadge, reducedMotionMedia,
 } from './svg-helpers.mjs';
 
+import * as simpleIcons from 'simple-icons';
+
 // Cache for processed avatar data
 let avatarCache = null;
 
@@ -594,91 +596,95 @@ export function buildStackCard(config, githubData, themeName) {
 }
 
 /**
- * Simple geometric logos for tech stack items
+ * Get real brand SVG path from simple-icons for tech stack items
  * @param {string} name - Tech name
  * @param {number} x - Center X
  * @param {number} y - Center Y
  * @param {object} theme - Theme colors
- * @param {number} [size=24] - Logo size (default 24, 44 for Stack card)
+ * @param {number} [size=44] - Logo size (44px for Stack card)
  */
-function getTechLogo(name, x, y, theme, size = 24) {
-  const fill = theme.text;
-  const s = size;
-  const hs = s / 2; // half size
-  const fs = Math.max(8, Math.round(s * 0.5)); // font size scales with logo
-  const fsSmall = Math.max(6, Math.round(s * 0.35));
-
-  const logos = {
-    'Python': g([
-      svgPath(`M ${x} ${y - hs} L ${x + hs} ${y + hs} L ${x - hs} ${y + hs} Z`, { fill }),
-      svgPath(`M ${x} ${y + hs} L ${x + hs} ${y - hs} L ${x - hs} ${y - hs} Z`, { fill }),
-    ]),
-    'PHP': g([
-      rect(x - hs, y - hs * 1.2, s, s * 1.2, { fill, rx: Math.max(2, s * 0.08) }),
-      text(x, y + fsSmall * 0.6, 'PHP', { 'font-size': fsSmall, 'font-weight': 'bold', fill: theme.card, 'text-anchor': 'middle' }),
-    ]),
-    'Java': g([
-      circle(x, y, hs, { fill }),
-      text(x, y + fsSmall * 0.7, '☕', { 'font-size': fs * 0.9, 'text-anchor': 'middle' }),
-    ]),
-    'JavaScript': g([
-      rect(x - hs, y - hs, s, s, { fill, rx: Math.max(3, s * 0.12) }),
-      text(x, y + fsSmall * 0.6, 'JS', { 'font-size': fsSmall * 1.1, 'font-weight': 'bold', fill: theme.card, 'text-anchor': 'middle' }),
-    ]),
-    'TypeScript': g([
-      rect(x - hs, y - hs, s, s, { fill: '#3178C6', rx: Math.max(3, s * 0.12) }),
-      text(x, y + fsSmall * 0.6, 'TS', { 'font-size': fsSmall * 1.1, 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
-    ]),
-    'Laravel': g([
-      svgPath(`M ${x} ${y - hs} L ${x + hs} ${y + hs} L ${x - hs} ${y + hs} Z`, { fill: '#FF2D20' }),
-      text(x, y + fsSmall * 0.6, 'L', { 'font-size': fs * 0.9, 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
-    ]),
-    'FastAPI': g([
-      rect(x - hs, y - hs, s, s, { fill: '#009688', rx: Math.max(3, s * 0.12) }),
-      text(x, y + fsSmall * 0.6, 'FA', { 'font-size': fsSmall, 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
-    ]),
-    'LangChain': g([
-      circle(x, y, hs, { fill: '#1C3C3C' }),
-      text(x, y + fsSmall * 0.7, '⛓', { 'font-size': fs * 0.9, 'text-anchor': 'middle' }),
-    ]),
-    'PostgreSQL': g([
-      rect(x - hs, y - hs, s, s, { fill: '#4169E1', rx: Math.max(3, s * 0.12) }),
-      text(x, y + fsSmall * 0.6, 'PG', { 'font-size': fsSmall, 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
-    ]),
-    'Redis': g([
-      rect(x - hs, y - hs, s, s, { fill: '#DC382D', rx: Math.max(3, s * 0.12) }),
-      text(x, y + fsSmall * 0.6, 'R', { 'font-size': fs * 0.9, 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
-    ]),
-    'Docker': g([
-      svgPath(`M ${x - hs} ${y - hs * 0.5} L ${x + hs} ${y - hs * 0.5} L ${x + hs * 0.83} ${y + hs} L ${x - hs * 0.83} ${y + hs} Z`, { fill: '#2496ED' }),
-      svgPath(`M ${x - hs * 0.58} ${y - hs * 0.5} L ${x - hs * 0.58} ${y + hs * 0.5} M ${x} ${y - hs * 0.5} L ${x} ${y + hs * 0.5} M ${x + hs * 0.58} ${y - hs * 0.5} L ${x + hs * 0.58} ${y + hs * 0.5}`, { fill: 'none', stroke: '#fff', 'stroke-width': Math.max(1.5, s * 0.06) }),
-    ]),
-    'Linux': g([
-      circle(x, y, hs, { fill: '#FCC624' }),
-      text(x, y + fsSmall * 0.7, '🐧', { 'font-size': fs * 0.9, 'text-anchor': 'middle' }),
-    ]),
-    'Git': g([
-      rect(x - hs, y - hs, s, s, { fill: '#F05032', rx: Math.max(3, s * 0.12) }),
-      text(x, y + fsSmall * 0.6, 'Git', { 'font-size': fsSmall, 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
-    ]),
-    'GitHub Actions': g([
-      circle(x, y, hs, { fill: '#2088FF' }),
-      text(x, y + fsSmall * 0.7, '⚡', { 'font-size': fs * 0.9, 'text-anchor': 'middle' }),
-    ]),
-    'Tailwind CSS': g([
-      rect(x - hs, y - hs, s, s, { fill: '#38B2AC', rx: Math.max(3, s * 0.12) }),
-      text(x, y + fsSmall * 0.6, 'TW', { 'font-size': fsSmall, 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
-    ]),
-    'Node.js': g([
-      circle(x, y, hs, { fill: '#339933' }),
-      text(x, y + fsSmall * 0.7, '🟢', { 'font-size': fs * 0.9, 'text-anchor': 'middle' }),
-    ]),
+function getTechLogo(name, x, y, theme, size = 44) {
+  // Map config stack names to simple-icons slugs
+  const iconMap = {
+    'Python': 'python',
+    'PHP': 'php',
+    'Java': null, // No Java icon in simple-icons, use custom coffee cup
+    'JavaScript': 'javascript',
+    'TypeScript': 'typescript',
+    'Laravel': 'laravel',
+    'FastAPI': 'fastapi',
+    'LangChain': 'langchain',
+    'PostgreSQL': 'postgresql',
+    'Redis': 'redis',
+    'Docker': 'docker',
+    'Linux': 'linux',
+    'Git': 'git',
+    'GitHub Actions': 'githubactions',
+    'Tailwind CSS': 'tailwindcss',
+    'Node.js': 'nodedotjs',
   };
 
-  return logos[name] || g([
-    rect(x - hs, y - hs, s, s, { fill, rx: Math.max(2, s * 0.08) }),
-    text(x, y + fsSmall * 0.6, name.substring(0, 2).toUpperCase(), { 'font-size': fsSmall, 'font-weight': 'bold', fill: theme.card, 'text-anchor': 'middle' }),
-  ]);
+  // Custom icons for brands not in simple-icons
+  const customIcons = {
+    'Java': {
+      path: `M14.2 2.5c-2.6 0-5.1 1.3-6.6 3.4-1.5 2.1-2 4.8-1.7 7.6.3 2.8 1.8 5.3 4.3 6.6 2.1 1.1 4.6.8 6.5-.9 1.5-1.4 2.2-3.4 2-5.6-.2-2.1-1.1-4.1-2.9-5.6-1.8-1.5-4-2.4-6.3-2.4zm0 1.2c1.9 0 3.6.7 5 1.9 1.4 1.2 2.1 3 2 4.7-.1 1.7-.8 3.3-2.1 4.5-1.3 1.2-3 1.7-4.9 1.3-1.9 0-3.6-.5-4.9-1.3-1.3-1.2-2-2.8-2.1-4.5 1.4-1.2 3.1-1.9 5-1.9zm-2.5 5.2c0 1.1.9 2 2 2s2-.9 2-2-.9-2-2-2-2 .9-2 2z`,
+      color: '#ED8B00', // Java orange
+    },
+  };
+
+  if (customIcons[name]) {
+    const custom = customIcons[name];
+    const scale = size / 24;
+    const tx = x - 12 * scale;
+    const ty = y - 12 * scale;
+    return g([
+      svgPath(custom.path, {
+        fill: custom.color,
+        transform: `translate(${tx}, ${ty}) scale(${scale})`,
+      }),
+    ], { transform: `translate(0, 0)` });
+  }
+
+  const slug = iconMap[name];
+  if (!slug || !simpleIcons[`si${slug.charAt(0).toUpperCase() + slug.slice(1)}`]) {
+    // Fallback: simple text badge
+    const s = size;
+    const hs = s / 2;
+    return g([
+      rect(x - hs, y - hs, s, s, { fill: theme.border, rx: Math.max(3, s * 0.12) }),
+      text(x, y + 5, name.substring(0, 2).toUpperCase(), {
+        'font-family': 'JetBrains Mono, monospace',
+        'font-size': Math.max(8, Math.round(s * 0.35)),
+        'font-weight': 'bold',
+        fill: theme.text,
+        'text-anchor': 'middle',
+      }),
+    ]);
+  }
+
+  // Get the simple-icons object (e.g., siPython, siNodedotjs)
+  const iconKey = `si${slug.charAt(0).toUpperCase() + slug.slice(1)}`;
+  const icon = simpleIcons[iconKey];
+
+  // Get the SVG path and official hex color
+  const pathData = icon.path;
+  const brandColor = '#' + icon.hex;
+
+  // Scale the path from 24x24 viewBox to target size
+  // simple-icons uses viewBox="0 0 24 24"
+  const scale = size / 24;
+  const offset = (size - 24 * scale) / 2; // Center in target size
+
+  // Transform path: translate to center (x, y) and scale
+  const tx = x - 12 * scale; // 12 is half of 24
+  const ty = y - 12 * scale;
+
+  return g([
+    svgPath(pathData, {
+      fill: brandColor,
+      transform: `translate(${tx}, ${ty}) scale(${scale})`,
+    }),
+  ], { transform: `translate(0, 0)` });
 }
 
 /**
