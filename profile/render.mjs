@@ -106,6 +106,7 @@ function generateReadme(config, generated) {
   const username = config.github.username;
   const branch = config.github.defaultBranch;
   const baseUrl = `https://raw.githubusercontent.com/${username}/${username}/${branch}/profile/cards`;
+  const cacheBust = '?v=2'; // Cache-busting for GitHub camo proxy
 
   const lines = [];
 
@@ -116,8 +117,8 @@ function generateReadme(config, generated) {
     if (!light || !dark) return `<!-- Missing: ${cardId} -->`;
 
     return `<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="${baseUrl}/${dark}">
-  <img src="${baseUrl}/${light}" alt="${alt}" width="${width}">
+  <source media="(prefers-color-scheme: dark)" srcset="${baseUrl}/${dark}${cacheBust}">
+  <img src="${baseUrl}/${light}${cacheBust}" alt="${alt}" width="${width}">
 </picture>`;
   }
 
