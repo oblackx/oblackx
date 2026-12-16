@@ -490,11 +490,14 @@ export function buildProjectsCards(config, themeName) {
       });
     });
 
-    // Tags - INCREASED to 15px with larger pills
+    // Tags - INCREASED to 15px with dynamic-width pills
     const tagsY = 85 + descLines.length * 26 + 20;
     proj.tags.forEach((tag, ti) => {
-      const tx = 25 + ti * 95; // More spacing
-      const tagWidth = tag.length * 8 + 24; // Wider for larger text
+      const tx = 25 + ti * 130; // More spacing between pills
+      // Dynamic width: measure text more accurately (15px font, ~8.4px per char + padding)
+      const charWidth = 8.4;
+      const paddingX = 24; // 12px each side
+      const tagWidth = Math.ceil(tag.length * charWidth) + paddingX;
       inner += g([
         rect(tx, tagsY - 18, tagWidth, 30, {
           fill: theme.card,
@@ -547,7 +550,7 @@ function wrapText(text, maxChars) {
 }
 
 /**
- * Card 8: Links (3 small buttons)
+ * Card 8: Links (3 small buttons) - 3 equal-width buttons at ~32% each
  */
 export function buildLinksCards(config, themeName) {
   const theme = COLORS[themeName];
@@ -568,6 +571,13 @@ export function buildLinksCards(config, themeName) {
     const delay = i * 0.08;
     const iconSvg = getLinkIcon(link.icon, theme);
 
+    // Icon size 20x20, centered vertically at H/2 = 40
+    // Place icon at x=40 (left padding), text starts at x=75
+    const iconX = 40;
+    const iconY = H / 2; // 40 - vertical center
+    const textX = 75;
+    const textY = H / 2 + 5; // Slightly below center for optical centering
+
     let inner = '';
     inner += g([
       rect(0, 0, W, H, {
@@ -578,16 +588,15 @@ export function buildLinksCards(config, themeName) {
         class: 'link-btn anim',
         style: `animation-delay: ${delay}s;`,
       }),
-      g([
-        iconSvg,
-        text(W / 2 + 12, H / 2 + 5, link.label, {
-          'font-family': 'JetBrains Mono, monospace',
-          'font-size': '21', // INCREASED from 13
-          'font-weight': '500',
-          fill: theme.text,
-          'text-anchor': 'middle',
-        }),
-      ], { transform: `translate(${W / 2 - 70}, 0)` }),
+      // Icon - centered vertically, positioned at iconX
+      g([iconSvg], { transform: `translate(${iconX}, ${iconY})` }),
+      // Label text
+      text(textX, textY, link.label, {
+        'font-family': 'JetBrains Mono, monospace',
+        'font-size': '21',
+        'font-weight': '500',
+        fill: theme.text,
+      }),
     ]);
 
     inner += styleTag(css + reducedMotionMedia());
@@ -747,5 +756,6 @@ function getLinkIcon(name, theme) {
     mail: `<path d="M -12 -8 L 0 4 L 12 -8 L 12 8 L -12 8 Z" fill="none" stroke="${fill}" stroke-width="2"/><path d="M -10 -6 L 0 4 L 10 -6" fill="none" stroke="${fill}" stroke-width="1.5"/>`,
   };
 
+  // Return icon centered at (0,0) with size 20x20
   return icons[name] || `<circle cx="0" cy="0" r="10" fill="${fill}"/>`;
 }

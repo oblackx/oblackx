@@ -139,6 +139,14 @@ function generateReadme(config, generated) {
     return `<table width="100%"><tr>${cells}</tr></table>`;
   }
 
+  // Helper for 3 equal-width items (~32% each)
+  function thirdRow(items) {
+    const cells = items.map(({ id, alt }) =>
+      `<td width="32%" align="center">${picture(id, alt, '100%')}</td>`
+    ).join('');
+    return `<table width="100%"><tr>${cells}</tr></table>`;
+  }
+
   // Header
   lines.push(picture('header', `${config.profile.name} Banner`, '100%'));
   lines.push('');
@@ -180,8 +188,8 @@ function generateReadme(config, generated) {
     lines.push('');
   }
 
-  // Links (no ## heading - each link card is self-contained)
-  lines.push(quarterRow(
+  // Links (no ## heading - each link card is self-contained) - 3 equal-width buttons
+  lines.push(thirdRow(
     config.links.map((l, i) => ({ id: `link-${l.label.toLowerCase()}`, alt: l.label }))
   ));
   lines.push('');
