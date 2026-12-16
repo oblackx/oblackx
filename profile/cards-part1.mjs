@@ -402,7 +402,7 @@ export function buildAboutCard(config, githubData, themeName) {
   // Continuous vertical crimson branch line connecting all commits
   const lineLength = about.length * rowHeight - 10;
   inner += line(lineX, startY, lineX, startY + lineLength, {
-    stroke: theme.text, // Use crimson/text color
+    stroke: theme.squares[3], // Crimson #E1141A (same index in both themes)
     'stroke-width': '2.5',
     'stroke-linecap': 'round',
     class: 'graph-line anim',

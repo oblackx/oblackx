@@ -280,7 +280,7 @@ export function buildStreakCard(config, githubData, themeName) {
   const cellGap = 2;
   const gridW = weeks * cellSize + (weeks - 1) * cellGap;
   const gridX = (W - gridW) / 2;
-  const gridY = 55; // INCREASED from 50
+  const gridY = 80; // Moved down ~25px from 55 to avoid header overlap
 
   // Use fetched weeks or generate sample
   const weekData = githubData.weeks && githubData.weeks.length > 0
@@ -372,40 +372,36 @@ export function buildStreakCard(config, githubData, themeName) {
 
   // Streak stats panel
   const panelY = gridY + days * (cellSize + cellGap) + 40;
-  const panelW = 460; // INCREASED from 400
+  const panelW = 460;
   const panelX = (W - panelW) / 2;
 
+  // Helper to create text with tspan inside
+  const statText = (x, y, label, value, delay) => {
+    const attrs = {
+      'font-family': 'JetBrains Mono, monospace',
+      'font-size': '17',
+      fill: theme.secondaryText,
+      class: 'stat-box anim',
+      style: `animation-delay: ${delay}s;`,
+    };
+    // Build text with tspan inside
+    const a = Object.entries(attrs).map(([k, v]) => `${k}="${esc(v)}"`).join(' ');
+    return `<text x="${x}" y="${y}" ${a}>${esc(label)}<tspan fill="${esc(theme.text)}" font-weight="bold" font-size="34">${esc(value)}</tspan></text>`;
+  };
+
   inner += g([
-    rect(panelX, panelY, panelW, 95, { // INCREASED height from 80
+    rect(panelX, panelY, panelW, 95, {
       fill: theme.card,
       stroke: theme.border,
       'stroke-width': '1',
       rx: '8',
     }),
-    // Total Contributions - INCREASED labels to 17px, numbers to 34px
-    text(panelX + 25, panelY + 32, '▓ Total Contributions', {
-      'font-family': 'JetBrains Mono, monospace',
-      'font-size': '17',
-      fill: theme.secondaryText,
-      class: 'stat-box anim',
-      style: 'animation-delay: 0.5s;',
-    }) + tspan(` ${totalContrib.toLocaleString()}`, { fill: theme.text, 'font-weight': 'bold', 'font-size': '34' }),
+    // Total Contributions
+    statText(panelX + 25, panelY + 32, '▓ Total Contributions', ` ${totalContrib.toLocaleString()}`, 0.5),
     // Current Streak
-    text(panelX + 25, panelY + 68, '▓ Current Streak', {
-      'font-family': 'JetBrains Mono, monospace',
-      'font-size': '17',
-      fill: theme.secondaryText,
-      class: 'stat-box anim',
-      style: 'animation-delay: 0.6s;',
-    }) + tspan(` ${currentStreak} days`, { fill: theme.text, 'font-weight': 'bold', 'font-size': '34' }),
+    statText(panelX + 25, panelY + 68, '▓ Current Streak', ` ${currentStreak} days`, 0.6),
     // Longest Streak
-    text(panelX + 230, panelY + 68, '▓ Longest Streak', {
-      'font-family': 'JetBrains Mono, monospace',
-      'font-size': '17',
-      fill: theme.secondaryText,
-      class: 'stat-box anim',
-      style: 'animation-delay: 0.7s;',
-    }) + tspan(` ${longestStreak} days`, { fill: theme.text, 'font-weight': 'bold', 'font-size': '34' }),
+    statText(panelX + 230, panelY + 68, '▓ Longest Streak', ` ${longestStreak} days`, 0.7),
   ]);
 
   // Intensity legend - INCREASED to 12px
