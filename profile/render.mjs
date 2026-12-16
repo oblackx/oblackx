@@ -106,7 +106,7 @@ function generateReadme(config, generated) {
   const username = config.github.username;
   const branch = config.github.defaultBranch;
   const baseUrl = `https://raw.githubusercontent.com/${username}/${username}/${branch}/profile/cards`;
-  const cacheBust = '?v=3'; // Cache-busting for GitHub camo proxy
+  const cacheBust = '?v=4'; // Cache-busting for GitHub camo proxy
 
   const lines = [];
 
