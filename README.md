@@ -75,6 +75,9 @@
 ## Connect
 
 <table width="100%"><tr><td width="23%" align="center"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-instagram-dark.svg">
+  <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-instagram-light.svg" alt="Instagram" width="100%">
+</picture></td><td width="23%" align="center"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-github-dark.svg">
   <img src="https://raw.githubusercontent.com/oblackx/oblackx/master/profile/cards/link-github-light.svg" alt="GitHub" width="100%">
 </picture></td><td width="23%" align="center"><picture>

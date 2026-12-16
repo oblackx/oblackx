@@ -2,18 +2,161 @@
  * Card Builders Part 1: Header, About, Stack
  */
 
+import fs from 'fs';
+import path from 'path';
+import sharp from 'sharp';
+
 import {
   WIDTH_FULL, WIDTH_HALF, COLORS, esc, styleTag, defsTag, rect, circle, text, tspan,
-  line, path, g, animate, animateTransform, staggerBegin, squareGrid, pixelText,
+  line, path as svgPath, g, animate, animateTransform, staggerBegin, squareGrid, pixelText,
   svgWrapper, cardBackground, sampleDataBadge, reducedMotionMedia,
 } from './svg-helpers.mjs';
 
+// Cache for processed avatar data
+let avatarCache = null;
+
+/**
+ * Process avatar image into 40x40 grid with 7 shade levels (0-6)
+ * 0 = empty/background, 1-6 = increasing intensity
+ * Uses 7 shades of crimson/red for better detail
+ */
+async function processAvatarToGrid(avatarPath, gridSize = 40, shadeLevels = 7) {
+  if (avatarCache) return avatarCache;
+
+  try {
+    const image = sharp(avatarPath);
+    const metadata = await image.metadata();
+
+    // Center crop to square, then resize to gridSize x gridSize
+    // Use face detection area if possible, otherwise center crop
+    const size = Math.min(metadata.width, metadata.height);
+    const left = Math.floor((metadata.width - size) / 2);
+    const top = Math.floor((metadata.height - size) / 2);
+
+    // Extract grayscale pixel data
+    const { data, info } = await image
+      .extract({ left, top, width: size, height: size })
+      .resize(gridSize, gridSize, { fit: 'fill' })
+      .greyscale()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+
+    // Quantize to shadeLevels (0 to shadeLevels-1)
+    // 0 = background/empty, 1 to shadeLevels-1 = increasing intensity
+    const grid = [];
+    const threshold = 255 / shadeLevels;
+
+    for (let y = 0; y < gridSize; y++) {
+      const row = [];
+      for (let x = 0; x < gridSize; x++) {
+        const idx = y * info.width + x;
+        const pixelValue = data[idx];
+        // Invert so darker pixels = higher shade (more ink)
+        // But also create a vignette/falloff at edges to create silhouette effect
+        const dx = (x - gridSize / 2 + 0.5) / (gridSize / 2);
+        const dy = (y - gridSize / 2 + 0.5) / (gridSize / 2);
+        const distFromCenter = Math.sqrt(dx * dx + dy * dy);
+
+        // Apply vignette - fade out at edges to create clean face silhouette
+        let adjustedValue = pixelValue;
+        if (distFromCenter > 0.75) {
+          // Fade out towards edges
+          const fade = Math.max(0, 1 - (distFromCenter - 0.75) / 0.35);
+          adjustedValue = pixelValue * fade + 255 * (1 - fade);
+        }
+
+        // Quantize: 0 = very light (background), shadeLevels-1 = very dark
+        const shade = Math.min(shadeLevels - 1, Math.floor((255 - adjustedValue) / threshold));
+        row.push(shade);
+      }
+      grid.push(row);
+    }
+
+    avatarCache = grid;
+    return grid;
+  } catch (err) {
+    console.warn('Failed to process avatar, using fallback pattern:', err.message);
+    // Return fallback pattern
+    return generateFallbackAvatarPattern(gridSize, shadeLevels);
+  }
+}
+
+/**
+ * Fallback geometric face pattern if image processing fails
+ */
+function generateFallbackAvatarPattern(gridSize, shadeLevels) {
+  const pattern = Array(gridSize).fill().map(() => Array(gridSize).fill(0));
+  const mid = gridSize / 2;
+  const maxShade = shadeLevels - 1;
+
+  for (let y = 0; y < gridSize; y++) {
+    for (let x = 0; x < gridSize; x++) {
+      const dx = x - mid + 0.5;
+      const dy = y - mid + 0.5;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const maxDist = mid * 0.88;
+
+      if (dist > maxDist) continue;
+
+      let shade = 1;
+      if (y < mid - 5) {
+        shade = dist < maxDist * 0.6 ? 3 : 2;
+      } else if (y >= mid - 5 && y < mid + 3) {
+        const leftEye = Math.sqrt((x - mid + 8) ** 2 + (y - mid + 2) ** 2);
+        const rightEye = Math.sqrt((x - mid - 8) ** 2 + (y - mid + 2) ** 2);
+        if (leftEye < 4 || rightEye < 4) shade = maxShade;
+        else if (dist < maxDist * 0.75) shade = 4;
+        else shade = 2;
+      } else if (y >= mid + 3 && y < mid + 9) {
+        const noseDist = Math.sqrt((x - mid) ** 2 + (y - mid + 1) ** 2);
+        if (noseDist < 5) shade = maxShade - 1;
+        else if (dist < maxDist * 0.65) shade = 4;
+        else shade = 3;
+      } else {
+        shade = dist < maxDist * 0.55 ? 4 : (dist < maxDist * 0.8 ? 2 : 1);
+      }
+      pattern[y][x] = Math.min(shade, maxShade);
+    }
+  }
+  return pattern;
+}
+
+/**
+ * Get 7 shades of crimson/red for the theme (light and dark compatible)
+ * Index 0 = lightest (background), 6 = darkest (deepest shadow)
+ */
+function getCrimsonShades(theme, isDark) {
+  if (isDark) {
+    // Dark mode: very dark → bright crimson
+    return [
+      '#24100F',  // 0 - barely visible (background-ish)
+      '#3D1518',  // 1 - very dark
+      '#5A0D12',  // 2 - dark
+      '#7A1016',  // 3 - medium
+      '#9A1218',  // 4 - medium-light
+      '#E1141A',  // 5 - bright crimson
+      '#FF5A5E',  // 6 - brightest highlight
+    ];
+  } else {
+    // Light mode: very light → deep crimson
+    return [
+      '#FBF3EC',  // 0 - card background (empty)
+      '#F7E8E3',  // 1 - very light
+      '#F1E2DD',  // 2 - light
+      '#F7C6BF',  // 3 - medium
+      '#F08A80',  // 4 - medium-dark
+      '#E1141A',  // 5 - crimson
+      '#9A0B10',  // 6 - deep crimson
+    ];
+  }
+}
+
 /**
  * Card 1: Header (1280x420)
- * Left: 40x40 mosaic avatar from photo
+ * Left: 40x40 mosaic avatar from photo (processed via sharp)
  * Right: OBLACKX name in 5x7 pixel font, role, location
  */
-export function buildHeaderCard(config, githubData, themeName) {
+export async function buildHeaderCard(config, githubData, themeName) {
   const theme = COLORS[themeName];
   const isDark = themeName === 'dark';
   const W = WIDTH_FULL;
@@ -31,9 +174,12 @@ export function buildHeaderCard(config, githubData, themeName) {
   const textX = avatarX + avatarSize + 40;
   const textY = avatarY + 20;
 
-  // Build avatar grid - using a generated pattern since we don't have the actual photo yet
-  // This creates a face-like pattern using the square shades
-  const avatarSquares = generateAvatarPattern(gridSize, theme.squares);
+  // Process avatar image to 40x40 grid with 7 shade levels
+  const avatarPath = path.resolve(config.profile.avatar);
+  const avatarSquares = await processAvatarToGrid(avatarPath, gridSize, 7);
+
+  // Get 7 crimson shades for this theme
+  const crimsonShades = getCrimsonShades(theme, isDark);
 
   // Animation: random contribution graph -> name appears
   const cycleDuration = 12; // seconds
@@ -84,8 +230,11 @@ export function buildHeaderCard(config, githubData, themeName) {
       const delay = staggerBegin(row * gridSize + col, gridSize * gridSize, 0.1, 0.008);
 
       if (shade > 0) {
-        avatarGridSvg += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="${theme.squares[shade - 1]}" rx="0.5" class="avatar-cell" style="animation-delay: ${delay};" />`;
+        // shade is 1-6, map to crimsonShades[1-6]
+        const color = crimsonShades[Math.min(shade, crimsonShades.length - 1)];
+        avatarGridSvg += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="${color}" rx="0.5" class="avatar-cell" style="animation-delay: ${delay};" />`;
       } else {
+        // Empty/background square
         avatarGridSvg += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="${theme.card}" stroke="${theme.border}" stroke-width="0.3" rx="0.5" class="avatar-cell" style="animation-delay: ${delay};" />`;
       }
     }
@@ -258,7 +407,7 @@ export function buildAboutCard(config, githubData, themeName) {
       const midY = (prevY + y) / 2;
 
       // Branch line
-      inner += path(`M ${lineX} ${prevY} L ${lineX - 15} ${midY} L ${lineX} ${y}`, {
+      inner += svgPath(`M ${lineX} ${prevY} L ${lineX - 15} ${midY} L ${lineX} ${y}`, {
         fill: 'none',
         stroke: theme.text,
         'stroke-width': '2',
@@ -440,8 +589,8 @@ function getTechLogo(name, x, y, theme) {
 
   const logos = {
     'Python': g([
-      path(`M ${x} ${y - 10} L ${x + 10} ${y + 10} L ${x - 10} ${y + 10} Z`, { fill }),
-      path(`M ${x} ${y + 10} L ${x + 10} ${y - 10} L ${x - 10} ${y - 10} Z`, { fill }),
+      svgPath(`M ${x} ${y - 10} L ${x + 10} ${y + 10} L ${x - 10} ${y + 10} Z`, { fill }),
+      svgPath(`M ${x} ${y + 10} L ${x + 10} ${y - 10} L ${x - 10} ${y - 10} Z`, { fill }),
     ]),
     'PHP': g([
       rect(x - 10, y - 12, 20, 24, { fill, rx: 2 }),
@@ -460,7 +609,7 @@ function getTechLogo(name, x, y, theme) {
       text(x, y + 5, 'TS', { 'font-size': '12', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
     ]),
     'Laravel': g([
-      path(`M ${x} ${y - 12} L ${x + 12} ${y + 12} L ${x - 12} ${y + 12} Z`, { fill: '#FF2D20' }),
+      svgPath(`M ${x} ${y - 12} L ${x + 12} ${y + 12} L ${x - 12} ${y + 12} Z`, { fill: '#FF2D20' }),
       text(x, y + 5, 'L', { 'font-size': '15', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
     ]),
     'FastAPI': g([
@@ -480,8 +629,8 @@ function getTechLogo(name, x, y, theme) {
       text(x, y + 5, 'R', { 'font-size': '15', 'font-weight': 'bold', fill: '#fff', 'text-anchor': 'middle' }),
     ]),
     'Docker': g([
-      path(`M ${x - 12} ${y - 6} L ${x + 12} ${y - 6} L ${x + 10} ${y + 10} L ${x - 10} ${y + 10} Z`, { fill: '#2496ED' }),
-      path(`M ${x - 7} ${y - 6} L ${x - 7} ${y + 6} M ${x} ${y - 6} L ${x} ${y + 6} M ${x + 7} ${y - 6} L ${x + 7} ${y + 6}`, { fill: 'none', stroke: '#fff', 'stroke-width': '2.5' }),
+      svgPath(`M ${x - 12} ${y - 6} L ${x + 12} ${y - 6} L ${x + 10} ${y + 10} L ${x - 10} ${y + 10} Z`, { fill: '#2496ED' }),
+      svgPath(`M ${x - 7} ${y - 6} L ${x - 7} ${y + 6} M ${x} ${y - 6} L ${x} ${y + 6} M ${x + 7} ${y - 6} L ${x + 7} ${y + 6}`, { fill: 'none', stroke: '#fff', 'stroke-width': '2.5' }),
     ]),
     'Linux': g([
       circle(x, y, 12, { fill: '#FCC624' }),

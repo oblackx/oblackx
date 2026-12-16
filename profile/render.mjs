@@ -71,7 +71,7 @@ async function main() {
       const filepath = path.join(CARDS_DIR, filename);
 
       try {
-        const svg = card.builder(config, githubData, theme);
+        const svg = await card.builder(config, githubData, theme);
 
         // Validate SVG
         if (!svg.includes('<svg') || !svg.includes('</svg>')) {

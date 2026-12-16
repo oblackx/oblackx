@@ -51,6 +51,7 @@
     }
   ],
   "links": [
+    { "label": "Instagram", "url": "https://instagram.com/oblackx", "icon": "instagram" },
     { "label": "GitHub", "url": "https://github.com/oblackx", "icon": "github" },
     { "label": "LinkedIn", "url": "https://linkedin.com/in/mohammed-amine-elbouhali", "icon": "linkedin" },
     { "label": "Email", "url": "mailto:amineelbouhali6@gmail.com", "icon": "mail" }

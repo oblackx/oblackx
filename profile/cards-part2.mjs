@@ -3,7 +3,7 @@
  */
 
 import {
-  WIDTH_HALF, WIDTH_FULL, COLORS, esc, styleTag, rect, circle, text, tspan, line, path, g, animate,
+  WIDTH_HALF, WIDTH_FULL, COLORS, esc, styleTag, rect, circle, text, tspan, line, path as svgPath, g, animate,
   staggerBegin, squareGrid, svgWrapper, cardBackground, sampleDataBadge, reducedMotionMedia,
 } from './svg-helpers.mjs';
 
