@@ -203,6 +203,9 @@ export async function buildHeaderCard(config, githubData, themeName) {
   const role = config.profile.role;
   const location = config.profile.location;
 
+  // Pixel font height: 7 rows * (squareSize + gap) = 7 * 9.5 = 66.5px
+  const namePixelHeight = 7 * (8 + 1.5);
+
   const css = `
     .anim { animation: none; opacity: 0; }
     @keyframes sweep {
@@ -247,8 +250,8 @@ export async function buildHeaderCard(config, githubData, themeName) {
   // Name in pixel font - each square animates
   inner += namePixel.svg.replace(/<rect/g, '<rect class="name-square"');
 
-  // Role - aligned under name
-  const roleY = textY + namePixel.width / 2 + 28;
+  // Role - aligned under name (namePixelHeight = 66.5px, add ~24px gap)
+  const roleY = textY + namePixelHeight + 24;
   inner += text(textX, roleY, '', {
     'font-family': 'JetBrains Mono, monospace',
     'font-size': '22',
@@ -257,8 +260,8 @@ export async function buildHeaderCard(config, githubData, themeName) {
     class: 'role-text anim',
   }) + tspan(role, { fill: theme.text });
 
-  // Location with terminal marker
-  const locY = roleY + 36;
+  // Location with terminal marker (~18px below role)
+  const locY = roleY + 40;
   inner += text(textX, locY, '', {
     'font-family': 'JetBrains Mono, monospace',
     'font-size': '18',
@@ -403,7 +406,7 @@ export function buildAboutCard(config, githubData, themeName) {
   const lineLength = about.length * rowHeight - 10;
   inner += line(lineX, startY, lineX, startY + lineLength, {
     stroke: theme.squares[3], // Crimson #E1141A (same index in both themes)
-    'stroke-width': '2.5',
+    'stroke-width': '3',
     'stroke-linecap': 'round',
     class: 'graph-line anim',
   });
