@@ -161,8 +161,9 @@ function getCrimsonShades(theme, isDark) {
 
 /**
  * Card 1: Header (1280x420)
- * Left: 24x24 mosaic avatar ~288x288px at (40, 40), 12px cell pitch (optimized from 40x40)
- * Right: OBLACKX 5x7 pixel font aligned with avatar top, role + location below
+ * Left: gemini-1 image prominently displayed ~300x300px at (40, 40)
+ * Right: OBLACKX 5x7 pixel font aligned with image top, role + location below
+ * Subtle crimson grid overlay on image for style
  */
 export async function buildHeaderCard(config, githubData, themeName) {
   const theme = COLORS[themeName];
@@ -171,28 +172,31 @@ export async function buildHeaderCard(config, githubData, themeName) {
   const H = 420;
   const isSample = githubData.sampleData === true;
 
-  // Avatar: 24x24 grid, ~288x288px, cellSize = 12px, at (40, 40) - optimized for smaller SVG
+  // Image: ~300x300px at (40, 40)
+  const imgSize = 300;
+  const imgX = 40;
+  const imgY = 40;
+
+  // Right side text area - aligned with image top
+  const textX = imgX + imgSize + 40;
+  const textY = imgY + 10;
+
+  // Asset URL for gemini-1
+  const username = config.github.username;
+  const branch = config.github.defaultBranch;
+  const gemini1Url = `https://raw.githubusercontent.com/${username}/${username}/${branch}/profile/assets/gemini-1.jpeg`;
+
+  // Also generate crimson grid overlay (24x24) for style
   const gridSize = 24;
-  const cellSize = 12;
-  const avatarSize = gridSize * cellSize; // 288px
-  const avatarX = 40;
-  const avatarY = 40;
-
-  // Right side text area - aligned with avatar top
-  const textX = avatarX + avatarSize + 40;
-  const textY = avatarY + 10; // Aligned with avatar top
-
-  // Process avatar image to 40x40 grid with 7 shade levels
+  const cellSize = imgSize / gridSize; // 12.5px
   const avatarPath = path.resolve(config.profile.avatar);
   const avatarSquares = await processAvatarToGrid(avatarPath, gridSize, 7);
-
-  // Get 7 crimson shades for this theme
   const crimsonShades = getCrimsonShades(theme, isDark);
 
   const cycleDuration = 12;
-  const name = config.profile.name; // "OBLACKX"
+  const name = config.profile.name;
 
-  // Generate pixel text for name - aligned with avatar top
+  // Generate pixel text for name
   const namePixel = pixelText({
     text: name,
     x: textX,
@@ -205,8 +209,6 @@ export async function buildHeaderCard(config, githubData, themeName) {
 
   const role = config.profile.role;
   const location = config.profile.location;
-
-  // Pixel font height: 7 rows * (squareSize + gap) = 7 * 9.5 = 66.5px
   const namePixelHeight = 7 * (8 + 1.5);
 
   const css = `
@@ -220,34 +222,41 @@ export async function buildHeaderCard(config, githubData, themeName) {
       0% { opacity: 0; transform: translateY(10px); }
       100% { opacity: 1; transform: translateY(0); }
     }
+    @keyframes imgFadeIn {
+      0% { opacity: 0; transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
     .name-square { transform-origin: center; animation: sweep 0.5s ease-out forwards; opacity: 0; }
     .role-text { animation: fadeInUp 0.6s 1.2s ease-out forwards; opacity: 0; }
     .loc-text { animation: fadeInUp 0.6s 1.5s ease-out forwards; opacity: 0; }
     .avatar-cell { transform-origin: center; animation: fadeInUp 0.3s ease-out forwards; opacity: 0; }
+    .hero-img { animation: imgFadeIn 0.8s ease-out forwards; opacity: 0; }
   `;
 
-  // Build avatar grid SVG - 40x40 at 8.5px cells
+  // Build subtle crimson grid overlay SVG
   let avatarGridSvg = '';
   for (let row = 0; row < gridSize; row++) {
     for (let col = 0; col < gridSize; col++) {
       const shade = avatarSquares[row][col];
-      const x = avatarX + col * cellSize;
-      const y = avatarY + row * cellSize;
+      const x = imgX + col * cellSize;
+      const y = imgY + row * cellSize;
       const delay = staggerBegin(row * gridSize + col, gridSize * gridSize, 0.1, 0.006);
 
       if (shade > 0) {
         const color = crimsonShades[Math.min(shade, crimsonShades.length - 1)];
-        avatarGridSvg += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="${color}" rx="0.5" class="avatar-cell" style="animation-delay: ${delay};" />`;
-      } else {
-        // Empty/background square uses the card background color (not crimson shade 0)
-        // This prevents the red strip artifact in dark mode
-        avatarGridSvg += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="${theme.card}" rx="0.5" class="avatar-cell" style="animation-delay: ${delay};" />`;
+        // Semi-transparent overlay
+        avatarGridSvg += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="${color}" fill-opacity="0.35" rx="0.5" class="avatar-cell" style="animation-delay: ${delay};" />`;
       }
     }
   }
 
   let inner = '';
   inner += cardBackground(W, H, theme);
+
+  // Hero image - prominently displayed
+  inner += `<image href="${gemini1Url}" x="${imgX}" y="${imgY}" width="${imgSize}" height="${imgSize}" preserveAspectRatio="xMidYMid slice" class="hero-img" style="animation-delay: 0.2s;" />`;
+
+  // Subtle crimson grid overlay
   inner += avatarGridSvg;
 
   // Name in pixel font - each square animates
@@ -497,9 +506,9 @@ export function buildAboutCard(config, githubData, themeName) {
     inner += sampleDataBadge(W, theme);
   }
 
-  // Add gemini-2 as subtle decorative accent in top-right area
-  // Small corner image ~120x120px with low opacity
-  inner += `<image href="${gemini2Url}" x="${W - 160}" y="30" width="120" height="120" opacity="0.15" preserveAspectRatio="xMidYMid slice" />`;
+  // Add gemini-2 prominently in top-right area
+  // Larger image ~200x200px with moderate opacity
+  inner += `<image href="${gemini2Url}" x="${W - 240}" y="20" width="200" height="200" opacity="0.4" preserveAspectRatio="xMidYMid slice" />`;
 
   inner += styleTag(css + reducedMotionMedia());
 
@@ -617,8 +626,9 @@ export function buildStackCard(config, githubData, themeName) {
     inner += sampleDataBadge(W, theme);
   }
 
-  // Add gemini-3 as subtle decorative accent in bottom-right area
-  inner += `<image href="${gemini3Url}" x="${W - 180}" y="${H - 180}" width="150" height="150" opacity="0.12" preserveAspectRatio="xMidYMid slice" />`;
+  // Add gemini-3 prominently in bottom-right area
+  // Larger image ~220x220px with moderate opacity
+  inner += `<image href="${gemini3Url}" x="${W - 250}" y="${H - 250}" width="220" height="220" opacity="0.35" preserveAspectRatio="xMidYMid slice" />`;
 
   inner += styleTag(css + reducedMotionMedia());
 
