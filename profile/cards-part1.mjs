@@ -65,9 +65,10 @@ async function processAvatarToGrid(avatarPath, gridSize = 40, shadeLevels = 7) {
         const distFromCenter = Math.sqrt(dx * dx + dy * dy);
 
         let adjustedValue = pixelValue;
-        if (distFromCenter > 0.6) {
-          // Start vignette earlier (0.6), fade more aggressively over 0.45 radius
-          const fade = Math.max(0, 1 - (distFromCenter - 0.6) / 0.45);
+        if (distFromCenter > 0.45) {
+          // Start vignette much earlier (0.45), fade aggressively over 0.4 radius
+          // This eliminates the red halo by fading to white (shade 0 = card bg) before edge
+          const fade = Math.max(0, 1 - (distFromCenter - 0.45) / 0.4);
           adjustedValue = pixelValue * fade + 255 * (1 - fade);
         }
 
@@ -254,22 +255,26 @@ export async function buildHeaderCard(config, githubData, themeName) {
 
   // Role - aligned under name (namePixelHeight = 66.5px, add ~24px gap)
   const roleY = textY + namePixelHeight + 24;
-  inner += text(textX, roleY, '', {
+  const roleAttrs = {
     'font-family': 'JetBrains Mono, monospace',
     'font-size': '22',
     'font-weight': '500',
     fill: theme.secondaryText,
     class: 'role-text anim',
-  }) + tspan(role, { fill: theme.text });
+  };
+  const roleAttrStr = Object.entries(roleAttrs).map(([k, v]) => `${k}="${esc(v)}"`).join(' ');
+  inner += `<text x="${textX}" y="${roleY}" ${roleAttrStr}>${tspan(role, { fill: theme.text })}</text>`;
 
   // Location with terminal marker (~18px below role)
   const locY = roleY + 40;
-  inner += text(textX, locY, '', {
+  const locAttrs = {
     'font-family': 'JetBrains Mono, monospace',
     'font-size': '18',
     fill: theme.secondaryText,
     class: 'loc-text anim',
-  }) + tspan('■ ', { fill: theme.text }) + tspan(location, { fill: theme.text });
+  };
+  const locAttrStr = Object.entries(locAttrs).map(([k, v]) => `${k}="${esc(v)}"`).join(' ');
+  inner += `<text x="${textX}" y="${locY}" ${locAttrStr}>${tspan('■ ', { fill: theme.text })}${tspan(location, { fill: theme.text })}</text>`;
 
   if (isSample) {
     inner += sampleDataBadge(W, theme);
