@@ -96,7 +96,7 @@
       <h3 align="center"><strong>Top Languages</strong></h3>
       <p align="center">
         <a href="https://github.com/oblackx">
-          <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=oblackx&layout=compact&theme=tokyonight&hide_border=true&bg_color=0,1a1b27,161b22&title_color=36BCF7&text_color=c9d1d9&langs_count=8" alt="Top Languages" />
+          <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=oblackx&count_private=true&layout=compact&theme=tokyonight&hide_border=true&bg_color=0,1a1b27,161b22&title_color=36BCF7&text_color=c9d1d9&langs_count=8" alt="Top Languages" />
         </a>
       </p>
     </td>
@@ -104,7 +104,7 @@
       <h3 align="center"><strong>Contribution Graph</strong></h3>
       <p align="center">
         <a href="https://github.com/oblackx">
-          <img src="https://github-readme-activity-graph.vercel.app/graph?username=oblackx&theme=tokyo-night&hide_border=true&area=true&bg_color=1a1b27&color=36BCF7&line=36BCF7&point=ffffff" alt="Contribution Graph" width="470" />
+          <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=oblackx&theme=tokyonight" alt="Contribution Graph" width="470" />
         </a>
       </p>
     </td>
@@ -123,7 +123,7 @@
 </p>
 <!--ENDS_HERE_QUOTE_CARD-->
 
-*Last updated: Nov 21, 2026*
+*Last updated: Dec 23, 2026*
 
 ---
 
@@ -167,5 +167,5 @@
 </p>
 
 <p align="center">
-  <sub>Built with ❤️ by <a href="https://github.com/oblackx">Mohammed Amine ELBOUHALI</a> • Auto-updated daily via GitHub Actions • Last refresh: 2026-11-21</sub>
+  <sub>Built with ❤️ by <a href="https://github.com/oblackx">Mohammed Amine ELBOUHALI</a> • Auto-updated daily via GitHub Actions • Last refresh: 2026-12-23</sub>
 </p>
