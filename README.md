@@ -96,7 +96,7 @@
       <h3 align="center"><strong>Top Languages</strong></h3>
       <p align="center">
         <a href="https://github.com/oblackx">
-          <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=oblackx&count_private=true&layout=compact&theme=tokyonight&hide_border=true&bg_color=0,1a1b27,161b22&title_color=36BCF7&text_color=c9d1d9&langs_count=8" alt="Top Languages" />
+          <img src="./assets/top-languages.svg" alt="Top Languages" />
         </a>
       </p>
     </td>

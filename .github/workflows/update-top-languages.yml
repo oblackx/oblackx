@@ -1,0 +1,51 @@
+name: Update Top Languages
+
+on:
+  schedule:
+    # Regenerate once a week
+    - cron: '0 0 * * 0'
+  workflow_dispatch:  # Allow manual trigger
+
+permissions:
+  contents: write  # Required to push changes to README/assets
+
+jobs:
+  update-top-languages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Generate Top Languages SVG
+        id: generate
+        continue-on-error: true
+        run: |
+          set -e
+          ASSET="assets/top-languages.svg"
+          TMP="$(mktemp /tmp/top-languages.XXXXXX.svg)"
+          # Fetch fresh SVG from the public stats API
+          curl -fsSL --max-time 60 \
+            "https://github-readme-stats.vercel.app/api/top-langs/?username=oblackx&count_private=true&layout=compact&theme=tokyonight&hide_border=true&bg_color=0,1a1b27,161b22&title_color=36BCF7&text_color=c9d1d9&langs_count=8" \
+            -o "$TMP"
+          # Validate that we actually received an SVG
+          if grep -q '<svg' "$TMP" && [ -s "$TMP" ]; then
+            cp "$TMP" "$ASSET"
+            echo "svg_updated=true" >> "$GITHUB_OUTPUT"
+            echo "Top Languages SVG regenerated."
+          else
+            echo "Downloaded file is not a valid SVG; keeping previous asset."
+            exit 1
+          fi
+          rm -f "$TMP"
+
+      - name: Commit and push updated SVG
+        if: steps.generate.outputs.svg_updated == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add assets/top-languages.svg
+          git diff --staged --quiet || git commit -m "chore: regenerate Top Languages SVG 📊"
+          git push
