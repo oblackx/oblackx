@@ -12,6 +12,8 @@ permissions:
 jobs:
   update-top-languages:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -22,24 +24,75 @@ jobs:
       - name: Generate Top Languages SVG
         id: generate
         continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -e
           ASSET="assets/top-languages.svg"
           TMP="$(mktemp /tmp/top-languages.XXXXXX.svg)"
-          # Fetch fresh SVG from the public stats API
-          curl -fsSL --max-time 60 \
-            "https://github-readme-stats.vercel.app/api/top-langs/?username=oblackx&count_private=true&layout=compact&theme=tokyonight&hide_border=true&bg_color=0,1a1b27,161b22&title_color=36BCF7&text_color=c9d1d9&langs_count=8" \
-            -o "$TMP"
-          # Validate that we actually received an SVG
-          if grep -q '<svg' "$TMP" && [ -s "$TMP" ]; then
-            cp "$TMP" "$ASSET"
-            echo "svg_updated=true" >> "$GITHUB_OUTPUT"
-            echo "Top Languages SVG regenerated."
+          LANGS_JSON="$(mktemp /tmp/langs.XXXXXX.json)"
+
+          # Fetch language data directly from the GitHub API (no external vercel endpoint)
+          if gh api /repos/oblackx/oblackx/languages > "$LANGS_JSON" 2>/dev/null; then
+            # Generate an SVG bar chart from the language data
+            python3 - "$TMP" "$LANGS_JSON" <<'PY'
+          import json, sys
+          out, data_file = sys.argv[1], sys.argv[2]
+          with open(data_file) as f:
+              langs = json.load(f)
+          items = sorted(langs.items(), key=lambda x: x[1], reverse=True)[:8]
+          if not items:
+              sys.exit(1)
+          total = sum(v for _, v in items)
+          width, height = 470, 170
+          colors = {
+              "Python": "#3776AB", "PHP": "#777BB4", "Java": "#ED8B00",
+              "JavaScript": "#F7DF1E", "TypeScript": "#3178C6", "SQL": "#4479A1",
+              "Go": "#00ADD8", "C#": "#68217A", "C++": "#00599C", "C": "#00599C",
+              "Ruby": "#701516", "Rust": "#000000", "Swift": "#FA7343",
+              "Kotlin": "#A97BFF", "Dart": "#00B4AB", "HTML": "#E34F26",
+              "CSS": "#1572B6", "Shell": "#89E051", "Lua": "#000080",
+          }
+          default_color = "#8b949e"
+          bar_height = 15
+          gap = 6
+          top = 30
+          left_label = 120
+          chart_left = 130
+          chart_width = width - chart_left - 20
+          lines = []
+          lines.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">')
+          lines.append(f'<rect width="{width}" height="{height}" fill="#0a0b12" rx="8"/>')
+          lines.append(f'<text x="{width//2}" y="22" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#36BCF7" text-anchor="middle">Top Languages</text>')
+          y = top
+          for name, bytes_count in items:
+              pct = bytes_count / total * 100
+              bar_w = int(chart_width * bytes_count / total)
+              color = colors.get(name, default_color)
+              lines.append(f'<text x="{left_label-10}" y="{y+5}" font-family="Segoe UI, sans-serif" font-size="12" fill="#c9d1d9" text-anchor="end">{name}</text>')
+              lines.append(f'<rect x="{chart_left}" y="{y-11}" width="{bar_w}" height="{bar_height}" fill="{color}" rx="2"/>')
+              lines.append(f'<text x="{chart_left + bar_w + 4}" y="{y+5}" font-family="Segoe UI, sans-serif" font-size="11" fill="#8b949e">{pct:.1f}%</text>')
+              y += bar_height + gap
+          lines.append(f'<text x="{width//2}" y="{y+10}" font-family="Segoe UI, sans-serif" font-size="11" fill="#8b949e" text-anchor="middle">via GitHub API • oblackx/oblackx</text>')
+          lines.append('</svg>')
+          with open(out, 'w') as f:
+              f.write('\n'.join(lines))
+          PY
+            if [ -s "$TMP" ] && grep -q '<svg' "$TMP"; then
+              cp "$TMP" "$ASSET"
+              echo "svg_updated=true" >> "$GITHUB_OUTPUT"
+              echo "Top Languages SVG regenerated from GitHub API."
+            else
+              echo "Generated SVG invalid; keeping previous assets/top-languages.svg."
+              rm -f "$TMP" "$LANGS_JSON"
+              exit 1
+            fi
           else
-            echo "Downloaded file is not a valid SVG; keeping previous asset."
+            echo "GitHub API unavailable; keeping previous assets/top-languages.svg."
+            rm -f "$TMP" "$LANGS_JSON"
             exit 1
           fi
-          rm -f "$TMP"
+          rm -f "$TMP" "$LANGS_JSON"
 
       - name: Commit and push updated SVG
         if: steps.generate.outputs.svg_updated == 'true'
@@ -47,5 +100,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add assets/top-languages.svg
-          git diff --staged --quiet || git commit -m "chore: regenerate Top Languages SVG 📊"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: regenerate Top Languages SVG 📊"
+            git push
+          else
+            echo "No changes to commit."
+          fi
