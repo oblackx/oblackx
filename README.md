@@ -78,7 +78,7 @@
       <h3 align="center"><strong>GitHub Stats</strong></h3>
       <p align="center">
         <a href="https://github.com/oblackx">
-          <img src="https://github-readme-stats.vercel.app/api?username=oblackx&count_private=true&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0,1a1b27,161b22&title_color=36BCF7&text_color=c9d1d9&rank_icon=github" alt="GitHub Stats" />
+          <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=oblackx&theme=tokyonight" alt="GitHub Stats" />
         </a>
       </p>
     </td>
