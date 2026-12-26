@@ -44,7 +44,7 @@ jobs:
           if not items:
               sys.exit(1)
           total = sum(v for _, v in items)
-          width, height = 470, 170
+          width, height = 470, 200
           colors = {
               "Python": "#3776AB", "PHP": "#777BB4", "Java": "#ED8B00",
               "JavaScript": "#F7DF1E", "TypeScript": "#3178C6", "SQL": "#4479A1",
@@ -56,14 +56,13 @@ jobs:
           default_color = "#8b949e"
           bar_height = 15
           gap = 6
-          top = 30
+          top = 60
           left_label = 120
           chart_left = 130
           chart_width = width - chart_left - 20
           lines = []
           lines.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">')
           lines.append(f'<rect width="{width}" height="{height}" fill="#0a0b12" rx="8"/>')
-          lines.append(f'<text x="{width//2}" y="22" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#36BCF7" text-anchor="middle">Top Languages</text>')
           y = top
           for name, bytes_count in items:
               pct = bytes_count / total * 100
